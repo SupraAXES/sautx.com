@@ -1,0 +1,26 @@
+---
+interface Props {
+  detailed?: boolean;
+}
+
+const { detailed = false } = Astro.props;
+---
+
+<aside
+  id={detailed ? "current-fit" : undefined}
+  class:list={["availability-note", { "availability-note-detailed": detailed }]}
+  aria-label="Current product fit"
+  data-content-concept="current-fit"
+>
+  {detailed && <strong>Current fit</strong>}
+  <p>
+    Capabilities vary by product, protocol, runtime, integration, Site,
+    deployment, and release.
+  </p>
+  {detailed && (
+    <p>
+      Use one non-sensitive workflow to confirm current scope, limitations,
+      and the appropriate review path.
+    </p>
+  )}
+</aside>

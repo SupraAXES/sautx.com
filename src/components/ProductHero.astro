@@ -1,0 +1,27 @@
+---
+import Headline from "./Headline.astro";
+
+interface Props {
+  lockup: string;
+  lockupAlt: string;
+  title: readonly [string, ...string[]];
+  lede: string;
+  action: string;
+  actionHref: string;
+}
+
+const { lockup, lockupAlt, title, lede, action, actionHref } = Astro.props;
+---
+
+<section class="product-hero">
+  <div class="product-hero-inner">
+    <div class="product-hero-copy">
+      <img class="product-hero-lockup" src={lockup} alt={lockupAlt} />
+      <Headline as="h1" clauses={title} />
+      <p class="page-lede">{lede}</p>
+      <a class="button button-primary" href={actionHref}>
+        {action}<span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </div>
+</section>

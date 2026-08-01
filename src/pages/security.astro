@@ -1,0 +1,89 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Headline from "../components/Headline.astro";
+import CurrentFit from "../components/CurrentFit.astro";
+---
+
+<BaseLayout
+  title="SautX security | Authority, enforcement, and evidence"
+  description="Review how SautX assigns authority, validates requests, separates evidence from private content, and preserves deployment-specific responsibility."
+>
+  <PageHero
+    eyebrow="Security"
+    title={["Reduce unnecessary authority.", "Keep material actions attributable."]}
+    titleClass="headline-compact-mobile"
+    lede="SautX security begins with bounded work. The useful questions are who owns authority, where it is enforced, which crossings are explicit, what evidence remains, and which responsibilities still belong to the deployment."
+    action="Review the trust model"
+    actionHref="#trust"
+    actionKind="anchor"
+  />
+
+  <section id="trust" class="section section-white" aria-labelledby="trust-heading" data-content-concept="trust">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Trust model</p><Headline as="h2" id="trust-heading" clauses={["Authority has an owner.", "Enforcement has a location."]} /></div>
+      <div class="fact-line"><h3>Admin owns durable governance</h3><p>Identity and authorization relationships, policy, resources, Sites, route selection, capability derivation, lifecycle decisions, and evidence relationships belong to Admin.</p></div>
+      <div class="fact-line"><h3>User Portal owns approved interaction</h3><p>The User Portal presents assigned work and current controls. Interface state communicates the decision; it does not become the authority source.</p></div>
+      <div class="fact-line"><h3>Resource Edge and Site own local validation</h3><p>The selected Resource Edge checks scoped authority at the point of use and materializes native sessions or execution inside the selected Site boundary.</p></div>
+      <div class="fact-line"><h3>The protected target keeps its own controls</h3><p>Native target permissions, hardening, data controls, availability, protocol behavior, and resource-side security remain part of the complete decision.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="lifecycle-heading" data-content-concept="enforcement">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Enforcement lifecycle</p><Headline as="h2" id="lifecycle-heading" clauses={["Govern every request from entry through expiry."]} /></div>
+      <ol class="lifecycle-list">
+        <li><span>01</span><div><h3>Resolve</h3><p>Derive the actor, purpose, resource, action, route, time, environment, and request context.</p></div></li>
+        <li><span>02</span><div><h3>Validate</h3><p>Check scoped authority at the selected User Portal, Resource Edge, Site, and protected-resource points required by the workflow.</p></div></li>
+        <li><span>03</span><div><h3>Constrain</h3><p>Make only the current application runtime, credential, view, control, transfer, tool, mount, network route, model, endpoint, duration, output, and related live capabilities available.</p></div></li>
+        <li><span>04</span><div><h3>Cross explicitly</h3><p>Treat clipboard, file movement, private-content inspection, publication, and other boundary movement as separate governed operations.</p></div></li>
+        <li><span>05</span><div><h3>Record</h3><p>Connect material requests, decisions, routes, execution, crossings, outcomes, exceptions, and lifecycle events.</p></div></li>
+        <li><span>06</span><div><h3>Expire</h3><p>End scoped authority, reconcile local sessions and work state, and preserve the evidence required by configured policy.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="content-heading" data-content-concept="evidence-content">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Evidence and content</p><Headline as="h2" id="content-heading" clauses={["Record operational evidence.", "Inspect content only by exception."]} /></div>
+      <div class="fact-line"><h3>Administrative visibility</h3><p>Normal administration is metadata-first: requester, decision, resource, route, bounds, lifecycle, crossing, outcome, and relevant artifact references.</p></div>
+      <div class="fact-line"><h3>Private work</h3><p>Private Session content and protected-resource data do not become routine Admin-visible content merely because the workflow is governed.</p></div>
+      <div class="fact-line"><h3>Recording</h3><p>Recording is a distinct, capability- and protocol-dependent control. Its scope, notification, storage, retention, access, and availability require deployment-specific evaluation.</p></div>
+      <div class="fact-line"><h3>Transfer and publication</h3><p>Approved movement is governed separately from execution and inspection. Constraining approved paths does not guarantee that data can never leave through every possible channel.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-surface" aria-labelledby="deployment-heading" data-content-concept="shared-responsibility">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Shared responsibility</p><Headline as="h2" id="deployment-heading" clauses={["Architecture narrows exposure.", "Deployment still matters."]} /></div>
+      <div class="fact-line"><h3>Identity providers</h3><p>Authentication strength, federation, revocation, recovery, device signals, and upstream account governance affect the authority path.</p></div>
+      <div class="fact-line"><h3>Target permissions</h3><p>Native accounts, application roles, data permissions, service configuration, and protected-target hardening remain explicit dependencies.</p></div>
+      <div class="fact-line"><h3>Certificates and secrets</h3><p>Issuance, storage, rotation, revocation, native credentials, and integration trust require named operational owners.</p></div>
+      <div class="fact-line"><h3>Site networking</h3><p>Firewall policy, routes, name resolution, egress, transport behavior, segmentation, and failure handling shape the deployed boundary.</p></div>
+      <div class="fact-line"><h3>Runtime and endpoint security</h3><p>Image provenance, inspection, patching, browser integrity, device posture, local capture paths, target hardening, malware controls, and deployment operations remain part of the complete security posture.</p></div>
+      <div class="fact-line"><h3>Logging and retention</h3><p>Evidence collection, storage, access, integrity, correlation, retention, and deletion depend on configured policy and the systems integrated with the workflow.</p></div>
+      <div class="fact-line"><h3>Operating procedures</h3><p>Approval, break-glass use, incident response, access review, change control, monitoring, recovery, and decommissioning complete the technical model.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="limits-heading" data-content-concept="claim-limits">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Claims and review</p><Headline as="h2" id="limits-heading" clauses={["Security is contextual.", "Evidence must be specific."]} /><p>SautX makes no compliance certification, zero-leakage, universal observability, attack-prevention, or absolute security claim. Conclusions must be tied to the actual product, protocol, runtime, integration, Site, deployment, release, configuration, and operating process.</p></div>
+      <div class="question-list">
+        <p><span>01</span>Can the person or approved agent complete the defined work?</p>
+        <p><span>02</span>What effective authority results when identity, credentials, files, tools, mounts, network routes, applications, endpoints, and output paths are considered together?</p>
+        <p><span>03</span>Where are resource and execution decisions validated?</p>
+        <p><span>04</span>Which data, clipboard, transfer, inspection, and publication crossings are explicit?</p>
+        <p><span>05</span>What happens when the task changes, expires, fails, or closes?</p>
+        <p><span>06</span>Which material decisions and actions remain attributable?</p>
+      </div>
+      <CurrentFit />
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Review the deployment.", "Evaluate the complete boundary."]}
+    body="Contact SautX with non-sensitive context about the workflow, identity path, resources, execution, crossings, lifecycle, deployment, and evidence requirements."
+  />
+</BaseLayout>

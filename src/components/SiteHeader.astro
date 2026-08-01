@@ -1,0 +1,53 @@
+---
+import { primaryAction, primaryNavigation } from "../data/navigation";
+
+const currentPath = Astro.url.pathname;
+const isCurrent = (href: string) =>
+  new URL(href, Astro.url).pathname === currentPath;
+const isGroupCurrent = (item: (typeof primaryNavigation)[number]) =>
+  "children" in item
+    ? item.children.some((child) => isCurrent(child.href))
+    : isCurrent(item.href);
+---
+
+<header class="site-header" data-header>
+  <a class="brand-link" href="/" aria-label="SautX home">
+    <img src="/brand/wordmark-reverse.svg" alt="SautX" width="174" height="80" />
+  </a>
+
+  <button
+    class="nav-toggle"
+    type="button"
+    aria-label="Open navigation"
+    aria-expanded="false"
+    aria-controls="primary-navigation"
+    data-nav-toggle
+  >
+    <span></span><span></span>
+  </button>
+
+  <nav id="primary-navigation" class="primary-nav" aria-label="Primary navigation" data-nav>
+    {primaryNavigation.map((item) =>
+      "children" in item ? (
+        <details class="nav-menu" data-current={isGroupCurrent(item) ? "" : undefined}>
+          <summary>
+            <span>{item.label}</span>
+            <span class="nav-menu-chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="nav-submenu">
+            {item.children.map((child) => (
+              <a href={child.href} aria-current={isCurrent(child.href) ? "page" : undefined}>
+                {child.label}
+              </a>
+            ))}
+          </div>
+        </details>
+      ) : (
+        <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+          {item.label}
+        </a>
+      ),
+    )}
+    <a class="nav-action" href={primaryAction.href}>{primaryAction.label} <span aria-hidden="true">→</span></a>
+  </nav>
+</header>

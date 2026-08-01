@@ -1,0 +1,14 @@
+---
+export interface Props {
+  "as": "h1" | "h2" | "h3";
+  clauses: readonly [string, ...string[]];
+  id?: string;
+  "class"?: string;
+}
+
+const { as: Tag, clauses, id, class: className } = Astro.props as Props;
+---
+
+<Tag id={id} class:list={["headline", className]}>
+  {clauses.map((clause) => <span class="headline-clause">{clause}{" "}</span>)}
+</Tag>

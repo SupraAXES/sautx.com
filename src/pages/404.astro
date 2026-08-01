@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+---
+
+<BaseLayout
+  title="Page not found | SautX"
+  description="The requested SautX page could not be found."
+  robots="noindex, follow"
+>
+  <PageHero
+    eyebrow="404"
+    title={["This page is missing.", "The main site is not."]}
+    lede="The address may have changed, or the page may no longer be published."
+    action="Return home"
+    actionHref="/"
+    actionKind="internal"
+  />
+</BaseLayout>

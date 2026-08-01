@@ -1,0 +1,118 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import Headline from "../../components/Headline.astro";
+import RequestPath from "../../components/RequestPath.astro";
+import FabricTopology from "../../components/FabricTopology.astro";
+import CurrentFit from "../../components/CurrentFit.astro";
+---
+
+<BaseLayout
+  title="SautX architecture | Periscopic Access Framework"
+  description="Review the SautX PAF responsibility model, request path, core patterns, lifecycle, Fabric topology, boundaries, data ownership, and deployment."
+>
+  <PageHero
+    eyebrow="Technology architecture"
+    title={["Derive authority centrally.", "Validate it where work runs."]}
+    lede="The Periscopic Access Framework defines how durable governance, worker-facing interaction, and execution near protected resources cooperate without treating interface state or connectivity as authority."
+    action="Review the responsibilities"
+    actionHref="#roles"
+    actionKind="anchor"
+  />
+
+  <section id="roles" class="section section-white" aria-labelledby="roles-heading" data-content-concept="responsibility-model">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Full responsibility model</p><Headline as="h2" id="roles-heading" clauses={["Separate interaction from execution.", "Keep governance explicit."]} /></div>
+      <div class="fact-line"><h3>Admin</h3><p>Owns durable identity and authorization relationships, policy, resource and Site definitions, route selection, capability derivation, lifecycle decisions, evidence relationships, and administrative metadata. It is not the normal sensitive-content path.</p></div>
+      <div class="fact-line"><h3>User Portal</h3><p>Owns discovery, task entry, worker-facing interaction, allowed controls, private user-facing work state where applicable, review, and publication initiation. It consumes derived authority but does not manufacture it.</p></div>
+      <div class="fact-line"><h3>Resource Edge</h3><p>Validates scoped authority at the point of use, owns native resource or runtime integration, allocates and tears down session-specific runtimes, constrains current capabilities, governs local crossings, records resource-side evidence, and reconciles closure.</p></div>
+      <div class="fact-line"><h3>Site</h3><p>Places one or more Resource Edges within a selected execution, connectivity, and operational boundary close to the protected resources they serve.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="path-heading">
+    <div class="section-inner">
+      <div class="split">
+        <div><p class="eyebrow">Complete request path</p><Headline as="h2" id="path-heading" clauses={["Resolve the request.", "Carry one selected route."]} /></div>
+        <p class="split-copy">The person or approved AI agent enters through a User Portal. Admin resolves identity, purpose, resource, action, route, time, environment, and request context. Scoped authority travels only along the selected User Portal, Resource Edge, Site, transport, and protected-target path. The Resource Edge validates it again before use.</p>
+      </div>
+      <RequestPath />
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="patterns-heading">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Six core patterns</p><Headline as="h2" id="patterns-heading" clauses={["Six patterns turn policy into bounded work."]} /></div>
+      <div class="pattern-grid" data-core-patterns>
+        <article class="editorial-item"><span class="index">01</span><h3>Task-derived authority</h3><p>Resolve actor, purpose, resource, action, route, time, environment, and request context into scoped authority.</p></article>
+        <article class="editorial-item"><span class="index">02</span><h3>Resource-side validation</h3><p>Do not treat UI state, network location, a bearer path, or an unverified role as sufficient authority at the point of use.</p></article>
+        <article class="editorial-item"><span class="index">03</span><h3>Selected request route</h3><p>Tie each request to the User Portal, Resource Edge, execution Site, transport route, and protected target selected for that work.</p></article>
+        <article class="editorial-item"><span class="index">04</span><h3>Capability-shaped interaction</h3><p>Present only the application runtime, credential, view, control, transfer, tool, mount, network route, model, endpoint, and output capabilities currently allowed.</p></article>
+        <article class="editorial-item"><span class="index">05</span><h3>Explicit crossings</h3><p>Treat clipboard, file transfer, private-content inspection, and publication as governed operations rather than ambient side effects.</p></article>
+        <article class="editorial-item"><span class="index">06</span><h3>Lifecycle-linked evidence</h3><p>Keep material request, decision, execution, crossing, publication, and closure events connected to the bounded work.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface" aria-labelledby="lifecycle-heading" data-content-concept="lifecycle">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Request lifecycle</p><Headline as="h2" id="lifecycle-heading" clauses={["Carry authority from intent to expiry."]} /></div>
+      <ol class="lifecycle-list">
+        <li><span>01</span><div><h3>Compose</h3><p>Define the actor, purpose, protected result, resources, operations, outputs, duration, and evidence needs.</p></div></li>
+        <li><span>02</span><div><h3>Resolve</h3><p>Admin selects the policy, capability, User Portal, Resource Edge, Site, route, target, and bounds.</p></div></li>
+        <li><span>03</span><div><h3>Validate</h3><p>The selected enforcement points verify scoped authority, current route, context, resource, and lifecycle state.</p></div></li>
+        <li><span>04</span><div><h3>Materialize</h3><p>Resource Edge and Site materialize the selected application, protocol, model, sandbox, endpoint, mounts, or tools from eligible runtime definitions and expose only the currently supported capabilities.</p></div></li>
+        <li><span>05</span><div><h3>Govern crossings</h3><p>Transfer, clipboard, inspection, publication, and other boundary movement remain separate decisions.</p></div></li>
+        <li><span>06</span><div><h3>Expire and reconcile</h3><p>Authority ends, sessions and work state close according to policy, local state is reconciled, and evidence remains connected.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="fabric-heading" data-content-concept="topology">
+    <div class="section-inner">
+      <div class="split">
+        <div><p class="eyebrow">SautX Fabric topology</p><Headline as="h2" id="fabric-heading" clauses={["Apply one model across selected Sites."]} /></div>
+        <p class="split-copy">A SautX Fabric is a deployed PAF topology with one or more User Portals and Resource Edges connected through configured routes. Distribution does not itself grant permission; every request still depends on selected authority and local validation.</p>
+      </div>
+      <FabricTopology />
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="rules-heading" data-content-concept="boundary-rules">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Four boundary rules</p><Headline as="h2" id="rules-heading" clauses={["Do not confuse reachability with authority."]} /></div>
+      <div class="fact-line"><h3>Interface or image eligibility is not authority</h3><p>A visible target, enabled control, remembered role, or administrator-approved image does not authorize resource use. Eligible images, including customer-specific images where supported, define known software and a maximum capability ceiling; the selected enforcement point still validates current scoped authority.</p></div>
+      <div class="fact-line"><h3>Connectivity is not permission</h3><p>A transport path or reachable endpoint can carry an approved request, but the route itself does not grant the requested operation.</p></div>
+      <div class="fact-line"><h3>Admin governs without becoming the normal content path</h3><p>Durable policy, resource definitions, lifecycle, and evidence relationships can remain administratively visible while sensitive content stays in the selected interaction and execution path.</p></div>
+      <div class="fact-line"><h3>Movement and inspection remain separate decisions</h3><p>Permission to transfer or publish content does not automatically grant permission to inspect private content, and inspection does not automatically grant movement.</p></div>
+      <p class="definition-note"><strong>Conceptual capability model:</strong> effective capability = image ceiling ∩ task authority ∩ session state ∩ live runtime capability ∩ crossing rules.</p>
+    </div>
+  </section>
+
+  <section class="section section-surface" aria-labelledby="data-heading" data-content-concept="data-ownership">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Data and state responsibility</p><Headline as="h2" id="data-heading" clauses={["Place each kind of state with its owner."]} /></div>
+      <div class="fact-line"><h3>User-facing state</h3><p>User Portal owns interaction and private user-facing work state for the selected product workflow.</p></div>
+      <div class="fact-line"><h3>Protected-resource data</h3><p>Resource Edge and Site own native execution and protected-resource data close to selected systems and resources.</p></div>
+      <div class="fact-line"><h3>Governance metadata</h3><p>Admin owns durable governance and evidence relationships without becoming the normal sensitive-content path.</p></div>
+      <div class="fact-line"><h3>Explicit movement</h3><p>Transfer, publication, and exceptional inspection remain explicit operations with separate authority.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="deployment-heading">
+    <div class="section-inner">
+      <div class="section-heading"><p class="eyebrow">Deployment qualifications</p><Headline as="h2" id="deployment-heading" clauses={["Logical boundaries stay stable.", "Operational responsibility varies."]} /></div>
+      <div class="fact-line"><h3>Placement and availability</h3><p>Compact and distributed placements can preserve the logical role model. Packaging, redundancy, failure behavior, scaling, and availability depend on the deployment and release.</p></div>
+      <div class="fact-line"><h3>Transport and networking</h3><p>Configured routes, Site networking, firewall policy, name resolution, egress, and transport behavior remain deployment responsibilities.</p></div>
+      <div class="fact-line"><h3>Certificates and secrets</h3><p>Certificate issuance, rotation, secret ownership, native credentials, and integration-specific trust require explicit operational ownership.</p></div>
+      <div class="fact-line"><h3>Protected targets</h3><p>Target permissions, hardening, availability, data controls, protocol behavior, and resource-side logging remain part of the complete security posture.</p></div>
+      <CurrentFit />
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Bring the architecture question.", "Trace the request path."]}
+    body="Contact SautX about responsibility boundaries, routing, deployment placement, execution, crossings, lifecycle, state, and evidence. Do not include sensitive operational material."
+  />
+</BaseLayout>

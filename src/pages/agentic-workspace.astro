@@ -1,0 +1,138 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CurrentFit from "../components/CurrentFit.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Headline from "../components/Headline.astro";
+import ProductHero from "../components/ProductHero.astro";
+import ProductVisual from "../components/ProductVisual.astro";
+import WorkflowFacts from "../components/WorkflowFacts.astro";
+
+const engineeringFacts = [
+  {
+    term: "Required result",
+    description: "Analyze a defined codebase, prepare a proposed change, run approved checks, and return a reviewable result.",
+  },
+  {
+    term: "Actors",
+    description: "Approved engineer or AI agent, code owner, and reviewer.",
+  },
+  {
+    term: "Selected capability",
+    description: "Scoped repository view, approved model and tools, bounded compute, private work state, and allowed result path.",
+  },
+  {
+    term: "Authority to avoid",
+    description: "Broad repository access, reusable infrastructure credentials, unrestricted tools or network reach, and automatic publication.",
+  },
+  {
+    term: "Crossings",
+    description: "Selected source input, tool and model operations, review, proposed patch publication, and closure.",
+  },
+  {
+    term: "Evidence",
+    description: "Request, resource selection, execution route, material operations, artifact reference, review decision, publication, and closure.",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="SautX Agentic Workspace | Request-scoped AI work"
+  description="Give people and approved AI agents selected data, models, tools, compute, sandboxes, and endpoints while authority remains request-specific."
+>
+  <ProductHero
+    lockup="/brand/lockup-agentic-workspace-reverse.svg"
+    lockupAlt="SautX Agentic Workspace"
+    title={["Use AI on sensitive work.", "Keep authority request-specific."]}
+    lede="Assemble selected files, models, tools, compute, sandboxes, and endpoints for one request. Keep private work, review, and publication under explicit boundaries."
+    action="See where Agentic Workspace fits"
+    actionHref="#fit"
+  />
+
+  <section id="fit" class="section section-white" aria-labelledby="fit-heading" data-content-concept="fit">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Customer fit</p>
+        <Headline as="h2" id="fit-heading" clauses={["Give the request what it needs.", "Avoid ambient authority."]} />
+      </div>
+      <div class="fit-grid">
+        <article><h3>Proprietary engineering</h3><p>Analyze a codebase, generate a change, run approved tools, and prepare a reviewable result without broad repository or infrastructure authority.</p></article>
+        <article><h3>Infrastructure analysis</h3><p>Use selected telemetry, models, tools, and diagnostic endpoints to investigate a bounded operational question.</p></article>
+        <article><h3>Sensitive-data analysis</h3><p>Work with a defined financial, healthcare, legal, scientific, or business dataset and govern what becomes shared output.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface" aria-labelledby="resources-heading" data-content-concept="execution">
+    <div class="section-inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Selected execution</p>
+          <Headline as="h2" id="resources-heading" clauses={["Assemble the work for one request.", "Keep durable authority outside the runtime."]} />
+        </div>
+        <div class="split-copy">
+          <p>An agent’s effective authority can extend beyond the model call. Service identity, credentials, files, mounts, tools, network routes, applications, endpoints, and output paths can combine into access broader than any one permission suggests.</p>
+          <p>Admin is intended to resolve that combined scope for the task. The selected Resource Edge and Site would materialize eligible data, model, tool, compute, sandbox, application, or endpoint resources; the agent and runtime do not determine their own durable permissions.</p>
+        </div>
+      </div>
+      <div class="comparison-panels">
+        <article><h3>Selected for the work</h3><ul><li>Approved model, sandbox, application, or endpoint</li><li>Private files, scoped data views, and tools</li><li>Bounded compute and task context</li><li>Request-specific capability and publication path</li></ul></article>
+        <article><h3>Kept outside the runtime</h3><ul><li>Durable policy and eligibility decisions</li><li>Reusable credentials and route ownership</li><li>Lifecycle and protected-resource authority</li><li>Authoritative evidence relationships</li></ul></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="states-heading">
+    <div class="section-inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Private work and publication</p>
+          <Headline as="h2" id="states-heading" clauses={["Work privately.", "Publish deliberately."]} />
+        </div>
+        <p class="split-copy">Agentic Workspace separates work in progress from shared state and treats publication as a distinct governed operation.</p>
+      </div>
+      <div class="product-visual-context">
+        <ProductVisual variant="agentic" />
+      </div>
+      <div class="fact-line"><h3>Private Session</h3><p>The person or approved agent explores, executes, and refines within request-scoped private work state.</p></div>
+      <div class="fact-line"><h3>Shared Workspace</h3><p>Approved participants collaborate around explicitly shared artifacts and state. Private Session content does not become shared merely because it exists.</p></div>
+      <div class="fact-line"><h3>Publication</h3><p>An allowed result crosses from private Session state to the shared Workspace or another approved destination through a separately attributable operation.</p></div>
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="workflow-heading" data-content-concept="workflow">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Illustrative workflow</p>
+        <Headline as="h2" id="workflow-heading" clauses={["Prepare a proprietary engineering change for review."]} />
+        <p class="illustrative-note">Illustrative workflow pattern, not customer evidence or a product demonstration.</p>
+      </div>
+      <WorkflowFacts items={engineeringFacts} />
+      <a class="text-link section-link" href="/workflows/">Review all six workflow patterns <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="boundary-heading" data-content-concept="product-boundary">
+    <div class="section-inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Product boundary and current fit</p>
+          <Headline as="h2" id="boundary-heading" clauses={["Govern the bounded request.", "Keep adjacent controls in view."]} />
+        </div>
+        <div class="split-copy">
+          <p>Agentic Workspace governs selected resources, execution, private work, review, publication, lifecycle, and attributable evidence. Normal administration is metadata-first; any private-content inspection requires a separately authorized, reasoned, scoped, time-limited, and attributable path.</p>
+          <p>AI runtimes, model gateways, identity controls, data systems, and surrounding security controls retain their own responsibilities. Exact boundaries and available integrations vary by implementation.</p>
+          <div class="inline-links">
+            <a class="text-link" href="/technology/architecture/">Review Architecture <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/security/">Review Security <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <CurrentFit />
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Bring the sensitive result.", "Define the request around it."]}
+    body="Describe the actors, selected data, models, tools, execution, private work, review, publication, evidence, and ambient authority the workflow should avoid."
+  />
+</BaseLayout>

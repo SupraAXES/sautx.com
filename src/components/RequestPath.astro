@@ -1,0 +1,67 @@
+---
+import { architectureRoleIcons } from "../data/architecture-icons";
+---
+
+<div class="architecture-flow" aria-label="SautX governed request path from the user browser" tabindex="0">
+  <p class="diagram-scroll-hint">Scroll horizontally to follow the request path <span aria-hidden="true">→</span></p>
+  <svg viewBox="0 0 1140 520" role="img" aria-labelledby="flow-title flow-desc">
+    <title id="flow-title">From the user browser through the User Portal and Resource Edge to a protected target</title>
+    <desc id="flow-desc">
+      A person starts approved work in a user browser. The request enters through the SautX User Portal and follows one selected route to a Resource Edge and protected target. Admin manages the User Portal and governs durable identity, policy, routing, and scoped authority for the Resource Edge. The Resource Edge records execution evidence and returns it to Admin.
+    </desc>
+    <defs>
+      <linearGradient id="flow-line" x1="82" y1="305" x2="1060" y2="305" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#3aa7ee"/>
+        <stop offset=".52" stop-color="#2469d8"/>
+        <stop offset="1" stop-color="#5ee0bd"/>
+      </linearGradient>
+      <filter id="flow-glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="8" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <marker id="authority-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 10 5 0 10Z" fill="#5ee0bd"/>
+      </marker>
+      <marker id="evidence-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0 0 10 5 0 10Z" fill="#AFC2CE"/>
+      </marker>
+    </defs>
+
+    <path class="flow-track" d="M92 305C205 260 255 260 344 305S560 350 705 305 920 260 1048 305"/>
+    <path class="flow-progress" pathLength="1" d="M92 305C205 260 255 260 344 305S560 350 705 305 920 260 1048 305"/>
+
+    <g class="flow-node node-browser" transform="translate(72 305)">
+      <circle r="34"/><path d={architectureRoleIcons.userBrowser}/>
+      <text x="0" y="65">User browser</text>
+      <text class="node-note" x="0" y="88">task request</text>
+    </g>
+    <g class="flow-node node-up" transform="translate(355 305)">
+      <circle r="46"/><path d={architectureRoleIcons.userPortal}/>
+      <text x="0" y="80">User Portal</text>
+      <text class="node-note" x="0" y="103">policy-shaped experience</text>
+    </g>
+    <g class="flow-node node-re" transform="translate(725 305)">
+      <circle r="48"/><path d={architectureRoleIcons.resourceEdge}/>
+      <text x="0" y="82">Resource Edge</text>
+      <text class="node-note" x="0" y="105">validate + execute</text>
+    </g>
+    <g class="flow-node node-target" transform="translate(1065 305)">
+      <circle r="37"/><path d="M-14 10V-10L0-19l14 9v20L0 19Z"/>
+      <text x="0" y="68">Protected target</text>
+    </g>
+
+    <g class="flow-node node-admin" transform="translate(540 92)">
+      <rect x="-62" y="-41" width="124" height="82" rx="20"/>
+      <path d={architectureRoleIcons.admin}/>
+      <text x="0" y="-66">Admin</text>
+      <text class="node-note" x="0" y="-47">durable authority</text>
+    </g>
+
+    <path class="authority-line" marker-end="url(#authority-arrow)" d="M505 132C460 175 410 213 374 250"/>
+    <path class="authority-line" marker-end="url(#authority-arrow)" d="M575 132C626 174 682 213 713 248"/>
+    <text class="authority-label" x="540" y="224">scoped authority</text>
+
+    <path class="evidence-line" marker-end="url(#evidence-arrow)" d="M743 358C720 447 608 463 551 142"/>
+    <text class="evidence-label" x="637" y="454">evidence return</text>
+  </svg>
+</div>

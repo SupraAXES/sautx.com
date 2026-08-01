@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "supraaxes-www-redirect",
+  "main": "./workers/supraaxes-redirect.js",
+  "compatibility_date": "2026-08-01",
+  "preview_urls": false,
+  "workers_dev": false,
+  "routes": [
+    {
+      "pattern": "www.supraaxes.com/*",
+      "zone_name": "supraaxes.com"
+    }
+  ]
+}

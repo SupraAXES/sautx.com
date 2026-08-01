@@ -1,0 +1,23 @@
+---
+interface Item {
+  term: string;
+  description: string;
+}
+
+interface Props {
+  items: readonly Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="workflow-facts">
+  {
+    items.map((item) => (
+      <div>
+        <dt>{item.term}</dt>
+        <dd>{item.description}</dd>
+      </div>
+    ))
+  }
+</dl>

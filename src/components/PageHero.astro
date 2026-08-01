@@ -1,0 +1,58 @@
+---
+import Headline from "./Headline.astro";
+
+interface Props {
+  eyebrow?: string;
+  lockup?: string;
+  lockupAlt?: string;
+  lockupOrientation?: "stacked" | "horizontal";
+  title: readonly [string, ...string[]];
+  lede: string;
+  action?: string;
+  actionHref?: string;
+  actionKind?: "anchor" | "internal" | "email" | "external";
+  titleClass?: string;
+}
+
+const {
+  eyebrow,
+  lockup,
+  lockupAlt = "",
+  lockupOrientation = "stacked",
+  title,
+  lede,
+  action,
+  actionHref,
+  actionKind = "internal",
+  titleClass,
+} = Astro.props;
+
+const actionSymbol = {
+  anchor: "↓",
+  internal: "→",
+  email: "↗",
+  external: "↗",
+}[actionKind];
+---
+
+<section class="page-hero">
+  <div class="page-hero-glow" aria-hidden="true"></div>
+  <div class="page-hero-inner">
+    {lockup ? (
+      <img
+        class:list={["page-hero-lockup", `page-hero-lockup-${lockupOrientation}`]}
+        src={lockup}
+        alt={lockupAlt}
+      />
+    ) : (
+      eyebrow && <p class="eyebrow">{eyebrow}</p>
+    )}
+    <Headline as="h1" clauses={title} class={titleClass} />
+    <p class="page-lede">{lede}</p>
+    {action && actionHref && (
+      <a class="button button-primary" href={actionHref}>
+        {action}<span aria-hidden="true">{actionSymbol}</span>
+      </a>
+    )}
+  </div>
+</section>

@@ -1,0 +1,24 @@
+{
+  "name": "sautx-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync:assets": "node scripts/sync-site-assets.mjs",
+    "predev": "pnpm sync:assets",
+    "dev": "astro dev",
+    "prebuild": "pnpm sync:assets",
+    "build": "PUBLIC_SITE_MODE=public astro check && PUBLIC_SITE_MODE=public astro build && python3 scripts/audit-site.py --mode public",
+    "prebuild:preview": "pnpm sync:assets",
+    "build:preview": "PUBLIC_SITE_MODE=preview astro check && PUBLIC_SITE_MODE=preview astro build && python3 scripts/audit-site.py --mode preview",
+    "deploy:cloudflare": "pnpm build && wrangler deploy && wrangler deploy --config wrangler-www.jsonc",
+    "deploy:supraaxes-redirect": "wrangler deploy --config wrangler-supraaxes.jsonc",
+    "preview": "astro preview"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.9",
+    "astro": "7.1.3",
+    "typescript": "6.0.3",
+    "wrangler": "4.118.0"
+  }
+}

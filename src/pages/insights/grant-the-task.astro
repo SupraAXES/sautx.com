@@ -1,0 +1,59 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import CurrentFit from "../../components/CurrentFit.astro";
+---
+
+<BaseLayout
+  title="Grant the task, not the environment | SautX"
+  description="Why sensitive work should begin from the required result and derive authority around the task."
+  ogType="article"
+>
+  <PageHero
+    eyebrow="SautX perspective"
+    title={["Grant the task.", "Not the environment."]}
+    lede="Sensitive work is often blocked by restrictive controls or completed through more authority than the task justifies. A task-first model begins with the result and derives the capability and authority around it."
+  />
+
+  <article class="content-page">
+    <div class="content-inner">
+      <p>Someone needs to complete a specific job: maintain a service, review a protected record, analyze a dataset, investigate an incident, support a customer system, or use an AI agent on proprietary material.</p>
+      <p><strong>The task is bounded. The access we grant often is not.</strong></p>
+      <p>Organizations commonly give the worker a network position, machine account, remote desktop, broad filesystem boundary, reusable credential, or complete development environment. Controls then try to contain behavior inside authority that was broad from the start.</p>
+
+      <h2>The work can be blocked or overprivileged.</h2>
+      <p>Tight restrictions can prevent the worker from finishing. A complete environment can make the work possible by exposing more systems, data, credentials, and output paths than the job requires.</p>
+      <p>AI agents make the mismatch more urgent, but they did not create it. Human workers, administrators, contractors, partners, and support teams have faced the same design problem for years.</p>
+      <p>With AI-assisted work, authority is often assembled indirectly across identity, files, credentials, tools, network paths, execution backends, and outputs; reviewing those permissions separately can understate the authority of the complete task.</p>
+
+      <h2>Start with the result. Then derive the authority.</h2>
+      <p>Identify who or what is working, the result required, the applications, data, tools, models, compute, endpoints, duration, output paths, collaboration rules, and evidence needed. Then derive the route and capabilities for that task.</p>
+      <p>In the SautX architecture, Admin owns durable identity, policy, resources, routing, lifecycle, and evidence relationships. The User Portal owns the worker-facing interaction. The Resource Edge validates scoped authority at the point of use and materializes work close to protected systems and data.</p>
+
+      <h2>Evaluate completion and the boundary together.</h2>
+      <h3>Everything required to finish</h3>
+      <p>The person or approved agent should have every allowed application, data source, tool, model, compute resource, endpoint, and output path needed for the result. Sufficient does not mean unrestricted.</p>
+      <h3>No more authority than the task justifies</h3>
+      <p>The workflow should avoid broad network, credential, filesystem, execution, or publication authority when narrower capabilities are sufficient.</p>
+      <h3>A coherent experience</h3>
+      <p>The worker should discover and enter assigned work without handling a different native access and credential workflow for every protected target.</p>
+      <h3>Attributable material actions</h3>
+      <p>Important request, authorization, execution, transfer, publication, lifecycle, and policy events should remain connected to the work. Accountability does not require unrestricted inspection of private content.</p>
+
+      <h2>Choose the execution shape after defining the work.</h2>
+      <p>SautX provides two workspace products for different execution shapes. <a class="text-link" href="/products/">Use the Products overview to choose the workspace <span aria-hidden="true">→</span></a>.</p>
+
+      <h2>A bounded task is broader than one connection or runtime.</h2>
+      <p>Adjacent products may govern identities, credentials, connections, environments, browsers, model traffic, sandboxes, or agent runtimes. SautX governs the bounded work across interaction, execution, resources, crossings, outputs, lifecycle, and evidence. Those controls can coexist.</p>
+      <p>SautX does not claim that architecture prevents every attack or every form of data movement. The design goal is to reduce unnecessary authority, constrain approved data and output paths, keep native execution close to protected resources, and make material decisions and actions attributable.</p>
+      <p><strong>Secure work should be an experience built around an explicit task: everything needed to finish, with authority bounded from request to result.</strong></p>
+      <CurrentFit />
+    </div>
+  </article>
+
+  <FinalCta
+    title={["Test the task-first model against one real workflow."]}
+    body="Describe one sensitive result and the broad access, data movement, or ambient authority the organization wants to avoid."
+  />
+</BaseLayout>

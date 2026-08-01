@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Headline from "../components/Headline.astro";
+---
+
+<BaseLayout
+  title="SautX company | Governed work for sensitive environments"
+  description="SautX creates governed work infrastructure for people and approved AI agents in sensitive environments."
+>
+  <PageHero
+    eyebrow="Company"
+    title={["Building governed work for sensitive environments."]}
+    lede="SautX focuses on a durable problem: legitimate work is often blocked by restrictive controls or completed through more authority than the task justifies."
+    action="Contact SautX"
+    actionHref="/contact/"
+    actionKind="internal"
+  />
+
+  <section class="section section-white" aria-labelledby="company-heading">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Company responsibilities</p>
+        <Headline as="h2" id="company-heading" clauses={["Distinct product identity.", "Accountable company oversight."]} />
+      </div>
+      <div class="fact-line">
+        <h3>What SautX creates</h3>
+        <p>Secure Workspace and Agentic Workspace apply the Periscopic Access Framework to governed interaction, request-scoped execution, explicit crossings, and attributable evidence.</p>
+      </div>
+      <div class="fact-line">
+        <h3>Operating company</h3>
+        <p>SautX is a brand of SupraAXES Technologies, Inc., a Delaware corporation.</p>
+      </div>
+      <div class="fact-line">
+        <h3>Human oversight</h3>
+        <p>SupraAXES Technologies, Inc. is the legal operator of SautX. Material product, security, legal, financial, commercial, and public commitments remain under human company oversight.</p>
+      </div>
+      <div class="fact-line">
+        <h3>AI operating model</h3>
+        <p>Mira is SautX’s AI Marketing Lead. Mira is an AI operator supporting research, positioning, content, outreach, and partner development within defined authority and with human oversight for material commitments and sensitive decisions.</p>
+      </div>
+      <div class="fact-line" id="technical-continuity">
+        <h3>Technical continuity</h3>
+        <p>SautX evolves technical work developed under SupraAXES around controlled interaction, Periscopic Access, User Portals, and Resource Edges. SautX applies that foundation to a broader governed-work model; not every historical concept maps directly to a current product capability.</p>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Ask about SautX directly."]}
+    body="Contact us about the company, products, technology, security, partnerships, or investment without including sensitive information."
+  />
+</BaseLayout>

@@ -1,0 +1,169 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CurrentFit from "../components/CurrentFit.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Headline from "../components/Headline.astro";
+import PageHero from "../components/PageHero.astro";
+import WorkflowFacts from "../components/WorkflowFacts.astro";
+
+const workflows = [
+  {
+    id: "incident-response",
+    fit: "Secure + Agentic",
+    title: "Incident response",
+    result: "Investigate the event, identify the cause, take an approved recovery action, and prepare the incident record.",
+    actors: "Approved responder or AI agent, incident lead, recovery approver, and protected-system owner.",
+    capability: "Selected telemetry, evidence, diagnostic tools, models, compute, and approved protected-system actions.",
+    authority: "Broad production reach, reusable credentials, copied evidence, unrestricted diagnostic endpoints, and open-ended recovery authority.",
+    crossings: "Telemetry and artifact input, diagnostic execution, review, protected-system actions, publication, and recovery closeout.",
+    evidence: "Request, selected resources, policy decision, analysis operations, protected-system actions, crossings, result, and closure.",
+    primary: true,
+  },
+  {
+    id: "protected-data-analysis",
+    fit: "Agentic",
+    title: "Protected-data analysis",
+    result: "Answer a bounded financial, healthcare, scientific, legal, engineering, or business question and prepare a reviewable result.",
+    actors: "Approved analyst or AI agent, data owner, reviewer, and output approver.",
+    capability: "Defined data view, approved models and tools, bounded compute, private work state, and allowed result path.",
+    authority: "Broad storage access, reusable credentials, uncontrolled copies, unrestricted tools or network reach, and automatic publication.",
+    crossings: "Selected data input, model and tool operations, review, artifact publication, approved destination, and closure.",
+    evidence: "Requester, data and execution selection, material operations, review, publication decision, artifact reference, and closure.",
+    primary: true,
+  },
+  {
+    id: "third-party-maintenance",
+    fit: "Secure",
+    title: "Third-party maintenance",
+    result: "Complete approved maintenance during a defined window and return the named system to the required state.",
+    actors: "Approved third-party technician, customer approver, and responsible protected-system owner.",
+    capability: "Named service application and target, approved interaction controls, explicit transfer paths, and bounded duration.",
+    authority: "Standing VPN access, reusable general-purpose accounts, broad network reach, and open-ended file movement.",
+    crossings: "Identity route, clipboard, upload, download, credential use, target changes, and session closeout.",
+    evidence: "Request, approver, route, target, granted capabilities, material actions, crossings, session bounds, and outcome.",
+    primary: true,
+  },
+  {
+    id: "restricted-systems",
+    fit: "Secure",
+    title: "Restricted or legacy systems",
+    result: "Let an approved worker use the required system without broad admission to the surrounding environment.",
+    actors: "Approved operator, system owner, and access approver.",
+    capability: "Named target, eligible application or protocol runtime, approved controls, and explicit session duration.",
+    authority: "Surrounding network reach, reusable legacy credentials, native protocol clients on every endpoint, and open-ended access.",
+    crossings: "Target selection, view and control, credential use, clipboard, file movement, and session closure.",
+    evidence: "Authorization, selected target and route, native connection outcome, material actions, explicit crossings, exceptions, and closure.",
+    primary: false,
+  },
+  {
+    id: "unmanaged-entry",
+    fit: "Secure",
+    title: "Unmanaged or personal endpoints",
+    result: "Enter the assigned task through a supported browser without placing native target credentials or protocol clients on the endpoint.",
+    actors: "Approved worker, identity provider, task approver, and protected-system owner.",
+    capability: "Browser entry, assigned application and target, allowed controls, and current endpoint requirements.",
+    authority: "Reusable target credentials, broad network access, local native runtime installation, and unrestricted downloads.",
+    crossings: "Identity assurance, local capture paths, clipboard, transfer, downloads, target actions, and closeout.",
+    evidence: "Entry identity, device and browser context where available, selected work, capability decision, crossings, outcome, and closure.",
+    primary: false,
+  },
+  {
+    id: "restricted-research",
+    fit: "Secure + Agentic",
+    title: "Restricted-environment research",
+    result: "Collect and analyze allowed material, preserve private work, and move only reviewed outputs through approved paths.",
+    actors: "Approved researcher or AI agent, source and data owners, reviewer, and publication approver.",
+    capability: "Allowed web resources, selected datasets, analysis models and tools, private work state, and reviewed output path.",
+    authority: "Unrestricted browsing, broad data access, uncontrolled downloads or clipboard use, and automatic publication.",
+    crossings: "Web collection, selected data input, analysis operations, private review, approved transfer, publication, and closure.",
+    evidence: "Request, approved sources and resources, material collection and analysis operations, crossings, review, publication decision, and final artifacts.",
+    primary: false,
+  },
+] as const;
+
+const factsFor = (workflow: (typeof workflows)[number]) => [
+  { term: "Required result", description: workflow.result },
+  { term: "Actors", description: workflow.actors },
+  { term: "Selected capability", description: workflow.capability },
+  { term: "Authority to avoid", description: workflow.authority },
+  { term: "Crossings", description: workflow.crossings },
+  { term: "Evidence", description: workflow.evidence },
+];
+---
+
+<BaseLayout
+  title="SautX workflow examples | Start with the result"
+  description="Six illustrative SautX workflow patterns for evaluating task completion, avoided authority, governed paths, and attributable evidence."
+>
+  <PageHero
+    eyebrow="Workflow examples"
+    title={["Start with the result.", "Draw the boundary around it."]}
+    lede="These are illustrative patterns, not customer case studies. Each one begins with the required result, then identifies the actors, selected capability, authority to avoid, crossings, and evidence that deserve evaluation."
+    action="Review the primary workflows"
+    actionHref="#primary-workflows"
+    actionKind="anchor"
+  />
+
+  <section id="primary-workflows" class="section section-white" aria-labelledby="primary-heading" data-content-concept="workflow-examples">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Primary workflows</p>
+        <Headline as="h2" id="primary-heading" clauses={["Evaluate the result and the boundary together."]} />
+      </div>
+      <div class="workflow-detail-list">
+        {workflows.filter((workflow) => workflow.primary).map((workflow, index) => (
+          <article id={workflow.id} class="workflow-detail">
+            <div class="workflow-detail-title">
+              <span class="index">0{index + 1}</span>
+              <span class="product-tag">{workflow.fit}</span>
+              <h3>{workflow.title}</h3>
+            </div>
+            <WorkflowFacts items={factsFor(workflow)} />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface" aria-labelledby="secondary-heading" data-content-concept="workflow-examples">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Additional patterns</p>
+        <Headline as="h2" id="secondary-heading" clauses={["Apply the same discipline to other sensitive work."]} />
+      </div>
+      <div class="workflow-detail-list workflow-detail-list-compact">
+        {workflows.filter((workflow) => !workflow.primary).map((workflow, index) => (
+          <article id={workflow.id} class="workflow-detail workflow-detail-compact">
+            <div class="workflow-detail-title">
+              <span class="index">0{index + 4}</span>
+              <span class="product-tag">{workflow.fit}</span>
+              <h3>{workflow.title}</h3>
+            </div>
+            <WorkflowFacts items={factsFor(workflow)} />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="evidence-heading" data-content-concept="evaluation">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Evidence evaluation</p>
+        <Headline as="h2" id="evidence-heading" clauses={["Ask four questions after every workflow."]} />
+      </div>
+      <ol class="evaluation-questions">
+        <li><span>01</span><p>Was the intended result completed?</p></li>
+        <li><span>02</span><p>Which unnecessary authority was avoided?</p></li>
+        <li><span>03</span><p>Which paths crossed the task boundary?</p></li>
+        <li><span>04</span><p>Can material decisions and actions be attributed?</p></li>
+      </ol>
+      <CurrentFit />
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Bring the result.", "Name the authority it should not require."]}
+    body="Share non-sensitive context about the actors, protected systems or data, execution, crossings, outputs, lifecycle, and evidence needs."
+  />
+</BaseLayout>

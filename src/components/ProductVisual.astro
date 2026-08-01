@@ -1,0 +1,383 @@
+---
+interface Props {
+  variant: "secure" | "agentic";
+}
+
+const { variant } = Astro.props as Props;
+const secure = variant === "secure";
+---
+
+<figure class:list={["product-visual", `product-visual-${variant}`]}>
+  {secure ? (
+    <svg viewBox="0 0 480 560" role="img" aria-label="Secure Workspace task path">
+      <title>Secure Workspace task path</title>
+      <desc>
+        A person starts an approved task in a user browser and enters through the User Portal. The Resource Edge validates the request, materializes an approved image as a ready session application, and connects it to the protected target. The worker does not manage the runtime, while the application, task, time, interaction, and transfer limits remain visible.
+      </desc>
+
+      <text class="visual-kicker" x="36" y="42">SECURE WORKSPACE</text>
+
+      <path class="visual-route secure-route" d="M72 188H145M315 188H375"/>
+
+      <g class="visual-browser" transform="translate(68 188)">
+        <circle r="28"/>
+        <path class="visual-icon" d="M-15-10h30v20h-30ZM-15-3h30"/>
+        <text x="0" y="52">user browser</text>
+      </g>
+
+      <g class="visual-window">
+        <rect x="145" y="92" width="170" height="192" rx="18"/>
+        <circle class="window-dot" cx="164" cy="113" r="3"/>
+        <circle class="window-dot" cx="176" cy="113" r="3"/>
+        <circle class="window-dot" cx="188" cy="113" r="3"/>
+        <text class="visual-label" x="163" y="145">USER PORTAL</text>
+        <text class="visual-title" x="163" y="178">Vendor maintenance</text>
+        <rect class="task-line" x="163" y="197" width="112" height="7" rx="3.5"/>
+        <rect class="task-line task-line-short" x="163" y="217" width="76" height="7" rx="3.5"/>
+        <rect class="task-action" x="163" y="246" width="105" height="22" rx="11"/>
+        <text class="task-action-label" x="215.5" y="261">OPEN TASK</text>
+      </g>
+
+      <g class="visual-edge" transform="translate(382 188)">
+        <circle r="43"/>
+        <path class="visual-icon visual-shield" d="M0-22 19-13v19c0 14-8 24-19 31C-11 30-19 20-19 6v-19Z"/>
+        <path class="visual-check" d="m-9 2 7 7L11-7"/>
+        <text x="0" y="64">RESOURCE EDGE</text>
+        <text class="visual-note" x="0" y="83">VALIDATE + LAUNCH</text>
+      </g>
+
+      <path class="target-link" d="M382 231V286M382 354V380"/>
+      <g class="materialization-capsule">
+        <rect x="318" y="286" width="128" height="68" rx="17"/>
+        <path d="M330 320H434"/>
+        <text x="382" y="310">APPROVED IMAGE</text>
+        <text class="materialization-ready" x="382" y="340">READY SESSION APP</text>
+      </g>
+      <g class="visual-target" transform="translate(382 414)">
+        <rect x="-34" y="-34" width="68" height="68" rx="18"/>
+        <path class="visual-icon" d="M-14-8h28v20h-28ZM-7 19H7"/>
+        <text x="0" y="58">TARGET</text>
+      </g>
+
+      <text class="visual-kicker" x="36" y="348">VISIBLE LIMITS</text>
+      <g class="limit-row" transform="translate(36 370)">
+        <rect width="278" height="42" rx="10"/>
+        <circle cx="22" cy="21" r="6"/>
+        <text x="40" y="26">View + control</text>
+        <text class="limit-state" x="256" y="26">ON</text>
+      </g>
+      <g class="limit-row" transform="translate(36 424)">
+        <rect width="278" height="42" rx="10"/>
+        <circle cx="22" cy="21" r="6"/>
+        <text x="40" y="26">Service window</text>
+        <text class="limit-state" x="244" y="26">45 MIN</text>
+      </g>
+      <g class="limit-row" transform="translate(36 478)">
+        <rect width="278" height="42" rx="10"/>
+        <circle class="limit-off" cx="22" cy="21" r="6"/>
+        <text x="40" y="26">File transfer</text>
+        <text class="limit-state limit-state-off" x="250" y="26">OFF</text>
+      </g>
+    </svg>
+  ) : (
+    <svg viewBox="0 0 480 560" role="img" aria-label="Agentic Workspace task path">
+      <title>Agentic Workspace task path</title>
+      <desc>
+        A person and approved AI agent work with approved files, models, and tools inside a private Session. An explicit publish gate controls what becomes shared Workspace content.
+      </desc>
+
+      <text class="visual-kicker" x="34" y="42">AGENTIC WORKSPACE</text>
+
+      <rect class="session-boundary" x="30" y="70" width="300" height="420" rx="34"/>
+      <text class="visual-label" x="54" y="105">PRIVATE SESSION</text>
+      <text class="boundary-note" x="54" y="130">ONE USER · ONE TASK</text>
+
+      <g class="agentic-person" transform="translate(92 190)">
+        <circle r="34"/>
+        <circle class="visual-icon" cy="-8" r="7"/>
+        <path class="visual-icon" d="M70 207c4-14 40-14 44 0" transform="translate(-92 -190)"/>
+        <text x="0" y="58">PERSON</text>
+      </g>
+
+      <g class="agentic-agent" transform="translate(250 190)">
+        <circle r="34"/>
+        <path class="visual-icon" d="M-17-12h34v25h-34ZM-9 19h18M-8-3h1M8-3h1"/>
+        <text x="0" y="58">APPROVED AGENT</text>
+      </g>
+
+      <path class="visual-route agentic-merge" d="M104 226c18 32 42 42 66 42s48-10 67-42"/>
+      <circle class="task-core" cx="170" cy="284" r="30"/>
+      <path class="task-core-icon" d="M157 284h26M170 271v26"/>
+      <text class="task-core-label" x="170" y="329">BOUNDED TASK</text>
+
+      <g class="resource-chip" transform="translate(52 368)">
+        <rect width="76" height="46" rx="12"/>
+        <text x="38" y="29">FILES</text>
+      </g>
+      <g class="resource-chip" transform="translate(142 368)">
+        <rect width="76" height="46" rx="12"/>
+        <text x="38" y="29">MODEL</text>
+      </g>
+      <g class="resource-chip" transform="translate(232 368)">
+        <rect width="76" height="46" rx="12"/>
+        <text x="38" y="29">TOOLS</text>
+      </g>
+
+      <path class="visual-route publish-route" d="M200 284H354"/>
+      <g class="publish-gate" transform="translate(346 284)">
+        <circle r="24"/>
+        <path d="M0 8V-8M-7-1l7-7 7 7"/>
+        <text x="0" y="47">PUBLISH</text>
+      </g>
+
+      <rect class="workspace-boundary" x="372" y="108" width="82" height="350" rx="30"/>
+      <text class="workspace-title" x="413" y="145">SHARED</text>
+      <g class="shared-result" transform="translate(413 284)">
+        <rect x="-24" y="-30" width="48" height="60" rx="10"/>
+        <path d="M-12-10h24M-12 0h24M-12 10h15"/>
+      </g>
+      <text class="workspace-title" x="413" y="430">WORKSPACE</text>
+    </svg>
+  )}
+</figure>
+
+<style>
+  .product-visual {
+    margin: 0;
+  }
+
+  svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  text {
+    fill: rgba(255, 255, 255, 0.92);
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 620;
+    text-anchor: middle;
+  }
+
+  .visual-kicker,
+  .visual-label,
+  .boundary-note {
+    text-anchor: start;
+  }
+
+  .visual-kicker {
+    fill: #5ee0bd;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+
+  .visual-label {
+    fill: rgba(255, 255, 255, 0.54);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .visual-title {
+    font-size: 12px;
+    font-weight: 650;
+    text-anchor: start;
+  }
+
+  .visual-note,
+  .boundary-note,
+  .task-core-label,
+  .workspace-title {
+    fill: rgba(255, 255, 255, 0.48);
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+
+  .visual-route {
+    fill: none;
+    stroke-linecap: round;
+    stroke-width: 3;
+    stroke-dasharray: 8 8;
+    animation: route-flow 3.2s linear infinite;
+  }
+
+  .secure-route {
+    stroke: #5ee0bd;
+    filter: drop-shadow(0 0 5px rgba(94, 224, 189, 0.5));
+  }
+
+  .agentic-merge,
+  .publish-route {
+    stroke: #5ee0bd;
+    filter: drop-shadow(0 0 5px rgba(94, 224, 189, 0.5));
+  }
+
+  .visual-browser > circle,
+  .visual-edge > circle,
+  .agentic-person > circle,
+  .agentic-agent > circle {
+    fill: #0b2941;
+    stroke: rgba(255, 255, 255, 0.28);
+    stroke-width: 2;
+  }
+
+  .visual-icon,
+  .visual-check,
+  .task-core-icon,
+  .publish-gate path,
+  .shared-result path {
+    fill: none;
+    stroke: #5ee0bd;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.5;
+  }
+
+  .window-dot {
+    fill: rgba(255, 255, 255, 0.28);
+  }
+
+  .visual-window > rect:first-of-type,
+  .visual-target > rect {
+    fill: rgba(11, 41, 65, 0.92);
+    stroke: rgba(58, 167, 238, 0.44);
+    stroke-width: 1.5;
+  }
+
+  .task-line {
+    fill: rgba(255, 255, 255, 0.15);
+  }
+
+  .task-line-short {
+    fill: rgba(255, 255, 255, 0.1);
+  }
+
+  .task-action {
+    fill: rgba(94, 224, 189, 0.14);
+    stroke: rgba(94, 224, 189, 0.55);
+  }
+
+  .task-action-label {
+    fill: #5ee0bd;
+    font-size: 8px;
+  }
+
+  .target-link {
+    fill: none;
+    stroke: rgba(94, 224, 189, 0.42);
+    stroke-dasharray: 4 6;
+    stroke-width: 1.5;
+  }
+
+  .materialization-capsule {
+    opacity: 0;
+    transform: translateY(8px);
+    transform-origin: 382px 320px;
+    animation: materialize-ready 720ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+  }
+
+  .materialization-capsule rect {
+    fill: rgba(21, 94, 239, 0.1);
+    stroke: rgba(94, 224, 189, 0.58);
+    stroke-width: 1.5;
+  }
+
+  .materialization-capsule path {
+    stroke: rgba(255, 255, 255, 0.12);
+  }
+
+  .materialization-capsule text {
+    fill: rgba(255, 255, 255, 0.56);
+    font-size: 9px;
+    letter-spacing: 0.06em;
+  }
+
+  .materialization-capsule .materialization-ready {
+    fill: #5ee0bd;
+    font-weight: 700;
+  }
+
+  .limit-row rect,
+  .resource-chip rect {
+    fill: rgba(255, 255, 255, 0.04);
+    stroke: rgba(255, 255, 255, 0.14);
+  }
+
+  .limit-row circle {
+    fill: #5ee0bd;
+  }
+
+  .limit-row .limit-off {
+    fill: rgba(255, 255, 255, 0.24);
+  }
+
+  .limit-row text {
+    font-size: 11px;
+    text-anchor: start;
+  }
+
+  .limit-row .limit-state {
+    fill: #5ee0bd;
+    font-size: 9px;
+    text-anchor: end;
+  }
+
+  .limit-row .limit-state-off {
+    fill: rgba(255, 255, 255, 0.44);
+  }
+
+  .session-boundary,
+  .workspace-boundary {
+    fill: rgba(21, 94, 239, 0.045);
+    stroke: rgba(58, 167, 238, 0.34);
+    stroke-width: 1.5;
+  }
+
+  .workspace-boundary {
+    fill: rgba(94, 224, 189, 0.035);
+    stroke: rgba(94, 224, 189, 0.32);
+  }
+
+  .task-core,
+  .publish-gate circle {
+    fill: #0b2941;
+    stroke: #5ee0bd;
+    stroke-width: 2;
+  }
+
+  .resource-chip text {
+    fill: rgba(255, 255, 255, 0.66);
+    font-size: 9px;
+  }
+
+  .publish-gate text {
+    fill: #5ee0bd;
+    font-size: 8px;
+  }
+
+  .shared-result rect {
+    fill: rgba(94, 224, 189, 0.08);
+    stroke: rgba(94, 224, 189, 0.6);
+    stroke-width: 1.5;
+  }
+
+  @keyframes route-flow {
+    to {
+      stroke-dashoffset: -32;
+    }
+  }
+
+  @keyframes materialize-ready {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .materialization-capsule {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+</style>

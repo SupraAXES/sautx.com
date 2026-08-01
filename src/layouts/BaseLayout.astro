@@ -1,0 +1,185 @@
+---
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { contactEmail } from "../data/contact";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  imageAlt?: string;
+  ogType?: "website" | "article";
+  robots?: string;
+}
+
+const {
+  title,
+  description,
+  image = "/brand/open-graph.png",
+  imageAlt = "SautX governed work infrastructure",
+  ogType = "website",
+  robots,
+} = Astro.props;
+const isPublicSite = import.meta.env.PUBLIC_SITE_MODE === "public";
+const robotsContent = robots ?? (isPublicSite ? "index, follow" : "noindex, nofollow");
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL(image, Astro.site);
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sautx.com/#organization",
+      name: "SautX",
+      legalName: "SupraAXES Technologies, Inc.",
+      url: "https://sautx.com/",
+      logo: "https://sautx.com/brand/icon-512.png",
+      email: contactEmail,
+      description: "Governed work infrastructure for people and approved AI agents in sensitive environments.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sautx.com/#website",
+      url: "https://sautx.com/",
+      name: "SautX",
+      publisher: {
+        "@id": "https://sautx.com/#organization",
+      },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" class:list={{ "public-site": isPublicSite }}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content={robotsContent} />
+    <meta name="theme-color" content="#071A2B" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/brand/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="SautX" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    {!isPublicSite && <div class="preview-bar">Private launch preview · not indexed</div>}
+    <SiteHeader />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+
+    <script is:inline>
+      const toggle = document.querySelector("[data-nav-toggle]");
+      const nav = document.querySelector("[data-nav]");
+      const main = document.querySelector("main");
+      const footer = document.querySelector("footer");
+      const menus = [...document.querySelectorAll(".nav-menu")];
+      const closeMenus = (exception) => {
+        menus.forEach((menu) => {
+          if (menu !== exception) menu.removeAttribute("open");
+        });
+      };
+
+      menus.forEach((menu) => {
+        menu.addEventListener("toggle", () => {
+          if (menu.hasAttribute("open")) closeMenus(menu);
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const openMenu = event.target.closest?.(".nav-menu");
+        if (!openMenu) closeMenus();
+      });
+
+      if (toggle && nav) {
+        const setMobileMenuOpen = (open, restoreFocus = true) => {
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+          nav.toggleAttribute("data-open", open);
+          document.body.toggleAttribute("data-menu-open", open);
+          main?.toggleAttribute("inert", open);
+          footer?.toggleAttribute("inert", open);
+          if (open) {
+            requestAnimationFrame(() => nav.querySelector("a, summary")?.focus());
+          } else if (restoreFocus) {
+            toggle.focus();
+          }
+        };
+        const desktopNavigation = window.matchMedia("(min-width: 921px)");
+        const resetMobileMenuAtDesktop = (event) => {
+          if (!event.matches) return;
+          closeMenus();
+          setMobileMenuOpen(false, false);
+        };
+
+        toggle.addEventListener("click", () => {
+          setMobileMenuOpen(toggle.getAttribute("aria-expanded") !== "true");
+        });
+        desktopNavigation.addEventListener("change", resetMobileMenuAtDesktop);
+        nav.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            closeMenus();
+            setMobileMenuOpen(false, false);
+          });
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key !== "Tab" || toggle.getAttribute("aria-expanded") !== "true") return;
+          const focusable = [toggle, ...nav.querySelectorAll("a, summary")]
+            .filter((item) => item.offsetParent !== null);
+          const first = focusable[0];
+          const last = focusable.at(-1);
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last?.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first?.focus();
+          }
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+            setMobileMenuOpen(false);
+          }
+        });
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        const openMenu = document.querySelector(".nav-menu[open]");
+        if (openMenu) {
+          openMenu.removeAttribute("open");
+          openMenu.querySelector("summary")?.focus();
+          return;
+        }
+        if (toggle?.getAttribute("aria-expanded") === "true") return;
+      });
+
+      const header = document.querySelector("[data-header]");
+      const updateHeader = () => header?.toggleAttribute("data-scrolled", window.scrollY > 28);
+      updateHeader();
+      window.addEventListener("scroll", updateHeader, { passive: true });
+
+    </script>
+  </body>
+</html>

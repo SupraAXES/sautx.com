@@ -1,0 +1,121 @@
+---
+import { architectureRoleIcons } from "../data/architecture-icons";
+---
+
+<div class="fabric-topology" aria-label="SautX Fabric topology" tabindex="0">
+  <p class="diagram-scroll-hint">Scroll horizontally to follow the request path <span aria-hidden="true">→</span></p>
+  <svg viewBox="0 0 1200 680" role="img" aria-labelledby="fabric-title fabric-desc">
+    <title id="fabric-title">User browsers enter through managed User Portals and connect to selected Resource Edges</title>
+    <desc id="fabric-desc">
+      Two user browsers enter through authenticated and authorized User Portals. One Admin control point manages both User Portals and governs identity, policy, routing, and scoped authority for Resource Edges in a data center, cloud, and branch. The highlighted request follows one selected path from a user browser through its User Portal to a Resource Edge and protected target.
+    </desc>
+    <defs>
+      <linearGradient id="fabric-route-active" x1="70" y1="320" x2="1090" y2="320" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#3aa7ee"/>
+        <stop offset=".55" stop-color="#2469d8"/>
+        <stop offset="1" stop-color="#5ee0bd"/>
+      </linearGradient>
+      <filter id="fabric-glow" x="-30%" y="-30%" width="160%" height="160%">
+        <feGaussianBlur stdDeviation="6" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <marker id="fabric-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 10 5 0 10Z" fill="#5ee0bd"/>
+      </marker>
+    </defs>
+
+    <text class="fabric-column-label" x="70" y="50">USER</text>
+    <text class="fabric-column-label" x="250" y="50">EXPERIENCE</text>
+    <text class="fabric-column-label" x="560" y="50">GOVERNANCE</text>
+    <text class="fabric-column-label" x="850" y="50">EXECUTION</text>
+    <text class="fabric-column-label" x="1090" y="50">TARGETS</text>
+
+    <rect class="fabric-field" x="190" y="82" width="780" height="520" rx="230"/>
+
+    <path class="fabric-route" d="M100 460H208"/>
+    <path class="fabric-route" d="M292 220C470 178 645 176 807 180"/>
+    <path class="fabric-route" d="M292 220C470 338 650 468 807 520"/>
+    <path class="fabric-route" d="M292 460C470 354 650 230 807 180"/>
+    <path class="fabric-route" d="M292 460C470 432 650 380 807 350"/>
+    <path class="fabric-route" d="M292 460C470 470 650 500 807 520"/>
+
+    <g class="fabric-selected-route">
+      <path class="fabric-route fabric-route-active" d="M100 220H208"/>
+      <path class="fabric-route fabric-route-active" d="M292 220C470 250 650 336 807 350"/>
+    </g>
+
+    <path class="fabric-target-link" d="M893 180H1056"/>
+    <path class="fabric-target-link" d="M893 350H1056"/>
+    <path class="fabric-target-link" d="M893 520H1056"/>
+
+    <path class="fabric-authority" marker-end="url(#fabric-arrow)" d="M560 160C470 150 356 170 278 187"/>
+    <path class="fabric-authority" marker-end="url(#fabric-arrow)" d="M560 160C492 235 385 390 277 431"/>
+    <path class="fabric-authority" marker-end="url(#fabric-arrow)" d="M560 160C660 155 740 185 809 202"/>
+    <path class="fabric-authority" marker-end="url(#fabric-arrow)" d="M560 160C640 235 735 315 809 350"/>
+    <path class="fabric-authority" marker-end="url(#fabric-arrow)" d="M560 160C615 350 700 450 809 477"/>
+
+    <g class="fabric-node fabric-browser" transform="translate(70 220)">
+      <circle r="30"/><path d={architectureRoleIcons.userBrowser}/>
+      <text x="0" y="58">User browser</text>
+      <text class="fabric-node-note" x="0" y="78">workforce user</text>
+    </g>
+    <g class="fabric-node fabric-browser" transform="translate(70 460)">
+      <circle r="30"/><path d={architectureRoleIcons.userBrowser}/>
+      <text x="0" y="58">User browser</text>
+      <text class="fabric-node-note" x="0" y="78">partner user</text>
+    </g>
+
+    <g class="fabric-node fabric-up" transform="translate(250 220)">
+      <circle r="42"/><path d={architectureRoleIcons.userPortal}/>
+      <text x="0" y="73">User Portal</text>
+      <text class="fabric-node-note" x="0" y="94">workforce entry</text>
+    </g>
+    <g class="fabric-node fabric-up" transform="translate(250 460)">
+      <circle r="42"/><path d={architectureRoleIcons.userPortal}/>
+      <text x="0" y="73">User Portal</text>
+      <text class="fabric-node-note" x="0" y="94">partner entry</text>
+    </g>
+
+    <g class="fabric-node fabric-admin" transform="translate(560 108)">
+      <rect x="-70" y="-46" width="140" height="98" rx="22"/>
+      <path d={architectureRoleIcons.admin} transform="translate(0 -24)"/>
+      <text x="0" y="18">Admin</text>
+      <text class="fabric-node-note" x="0" y="37">identity · policy · routing</text>
+    </g>
+
+    <circle class="fabric-authority-origin" cx="560" cy="160" r="4"/>
+    <text class="fabric-authority-label fabric-authority-label-portal" x="330" y="148">PORTAL MANAGEMENT</text>
+    <text class="fabric-authority-label" x="645" y="224">SCOPED AUTHORITY</text>
+
+    <g class="fabric-node fabric-re" transform="translate(850 180)">
+      <circle r="43"/><path d={architectureRoleIcons.resourceEdge}/>
+      <text x="0" y="81">Resource Edge</text>
+      <text class="fabric-node-note" x="0" y="104">data center</text>
+    </g>
+    <g class="fabric-node fabric-re" transform="translate(850 350)">
+      <circle r="43"/><path d={architectureRoleIcons.resourceEdge}/>
+      <text x="0" y="81">Resource Edge</text>
+      <text class="fabric-node-note" x="0" y="104">cloud</text>
+    </g>
+    <g class="fabric-node fabric-re" transform="translate(850 520)">
+      <circle r="43"/><path d={architectureRoleIcons.resourceEdge}/>
+      <text x="0" y="81">Resource Edge</text>
+      <text class="fabric-node-note" x="0" y="104">branch</text>
+    </g>
+
+    <g class="fabric-node fabric-target" transform="translate(1090 180)">
+      <circle r="34"/><path d="M-16-16h32v12h-32ZM-16 4h32v12h-32ZM9-10h2M9 10h2"/>
+      <text x="0" y="63">Systems</text>
+    </g>
+    <g class="fabric-node fabric-target" transform="translate(1090 350)">
+      <circle r="34"/><path d="M-15-12c0-5 30-5 30 0s-30 5-30 0M-15-12v24c0 5 30 5 30 0v-24M-15 0c0 5 30 5 30 0"/>
+      <text x="0" y="63">Data + models</text>
+    </g>
+    <g class="fabric-node fabric-target" transform="translate(1090 520)">
+      <circle r="34"/><path d="M-16-14h32v28h-32ZM-16-7h32M-10-11h1M-5-11h1M-10-1l5 5-5 5M-1 9h9"/>
+      <text x="0" y="63">Tools + endpoints</text>
+    </g>
+
+    <text class="fabric-footnote" x="600" y="662">each request · user browser → User Portal → Resource Edge → protected target</text>
+  </svg>
+</div>

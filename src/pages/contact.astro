@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Headline from "../components/Headline.astro";
+import PageHero from "../components/PageHero.astro";
+import { contactEmail, inquiryHref } from "../data/contact";
+---
+
+<BaseLayout
+  title={`Contact SautX | ${contactEmail}`}
+  description="Contact SautX about products, workflows, technology, security, company, partnerships, or investment."
+>
+  <PageHero
+    eyebrow="Contact"
+    title={["Bring the workflow.", "Keep sensitive details out."]}
+    lede={`For product, workflow, technology, security, company, partnership, or investment inquiries, email ${contactEmail}.`}
+    action={`Email ${contactEmail}`}
+    actionHref={inquiryHref("SautX inquiry")}
+    actionKind="email"
+  />
+
+  <section class="section section-white" aria-labelledby="paths-heading">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Inquiry paths</p>
+        <Headline as="h2" id="paths-heading" clauses={["One address.", "Two clear inquiry lanes."]} />
+        <p>Email is the only inquiry channel on this site. There is no form, account, tracking, or stored website submission data.</p>
+      </div>
+      <div class="contact-lanes">
+        <article class="contact-lane-primary">
+          <p class="eyebrow">Primary lane</p>
+          <h3>Product, workflow, technology, and security</h3>
+          <p>Describe the intended result, actors, protected system or data category, execution shape, important crossings, evidence needs, and authority the workflow should avoid.</p>
+        </article>
+        <article>
+          <p class="eyebrow">Company lane</p>
+          <h3>Company and relationships</h3>
+          <p>Identify a company, partnership, investment, media, or other relevant inquiry and why it matters now.</p>
+        </article>
+      </div>
+      <div class="contact-guidance">
+        <div>
+          <h3>Useful non-sensitive context</h3>
+          <ul><li>A clear subject and inquiry type</li><li>The problem or workflow in plain language</li><li>Relevant product, resource, or deployment categories</li><li>Your preferred next step</li></ul>
+        </div>
+        <div class="warning-panel">
+          <h3>Do not send</h3>
+          <p>Credentials, customer data, protected health information, classified material, source code, system configurations, private keys, logs, or other sensitive operational content.</p>
+        </div>
+      </div>
+      <a class="button button-dark" href={inquiryHref("SautX inquiry")}>Email {contactEmail} <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>

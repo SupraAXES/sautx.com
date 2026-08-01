@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CurrentFit from "../components/CurrentFit.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Headline from "../components/Headline.astro";
+import ProductHero from "../components/ProductHero.astro";
+import ProductVisual from "../components/ProductVisual.astro";
+import WorkflowFacts from "../components/WorkflowFacts.astro";
+
+const maintenanceFacts = [
+  {
+    term: "Required result",
+    description: "Complete approved maintenance during a defined window and return the named system to the required state.",
+  },
+  {
+    term: "Actors",
+    description: "Approved third-party technician, customer approver, and responsible system owner.",
+  },
+  {
+    term: "Selected capability",
+    description: "Named application and target, approved interaction controls, explicit transfer paths, and bounded session duration.",
+  },
+  {
+    term: "Authority to avoid",
+    description: "Standing VPN access, reusable general-purpose accounts, broad network reach, and open-ended file movement.",
+  },
+  {
+    term: "Crossings",
+    description: "Clipboard, upload, download, credential use, target changes, and session closeout.",
+  },
+  {
+    term: "Evidence",
+    description: "Request, approver, route, target, granted capabilities, material actions, crossings, session bounds, and outcome.",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="SautX Secure Workspace | Governed protected-system work"
+  description="Give employees, administrators, partners, and vendors the protected system and controls a task requires while access remains bounded to the session."
+>
+  <ProductHero
+    lockup="/brand/lockup-secure-workspace-reverse.svg"
+    lockupAlt="SautX Secure Workspace"
+    title={["Work inside the protected system.", "Avoid a standing foothold."]}
+    lede="Give a person the approved application, server, desktop, or web resource required for the task—ready through the workspace without local provisioning. Keep native execution and enforcement close to the protected target."
+    action="See where Secure Workspace fits"
+    actionHref="#fit"
+  />
+
+  <section id="fit" class="section section-white" aria-labelledby="fit-heading" data-content-concept="fit">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Customer fit</p>
+        <Headline as="h2" id="fit-heading" clauses={["Let the work reach the system.", "Keep broad access out."]} />
+        <p>Secure Workspace supports task-scoped remote work when the result depends on an existing protected system.</p>
+      </div>
+      <div class="fit-grid">
+        <article><h3>Privileged maintenance</h3><p>Let an administrator diagnose and repair a named system during an approved window.</p></article>
+        <article><h3>Third-party support</h3><p>Let a vendor use the approved service application and named target without a standing network foothold.</p></article>
+        <article><h3>Constrained entry</h3><p>Reach legacy, isolated, or distributed resources through a supported browser without reproducing the native runtime on every endpoint.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface" aria-labelledby="experience-heading" data-content-concept="experience">
+    <div class="section-inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Worker experience</p>
+          <Headline as="h2" id="experience-heading" clauses={["Open the assigned application.", "Keep the native runtime off the endpoint."]} />
+        </div>
+        <div class="split-copy">
+          <p>For supported workflows, a worker enters through one browser workspace and receives the named application, target, task context, session limits, and currently allowed controls. An eligible administrator-approved image can supply the application or protocol runtime without local installation or configuration.</p>
+          <p>Browser entry does not make an unmanaged endpoint trusted. Endpoint security, browser integrity, local capture paths, identity-provider controls, and customer operating procedures remain deployment responsibilities.</p>
+        </div>
+      </div>
+      <div class="comparison-panels">
+        <article><h3>The worker receives</h3><ul><li>Approved application and named target</li><li>Visible view, control, clipboard, transfer, and duration capabilities</li><li>Explicit task context and output paths</li></ul></article>
+        <article><h3>The workflow can avoid</h3><ul><li>Per-worker native runtime provisioning</li><li>Reusable target credentials on the endpoint</li><li>Standing VPN access or broad network reach for the selected task</li></ul></article>
+      </div>
+      <p class="qualification">Application, protocol, image, control depth, and endpoint requirements vary by product, integration, Site, deployment, and release.</p>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="boundary-heading" data-content-concept="product-boundary">
+    <div class="section-inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Governed session boundary</p>
+          <Headline as="h2" id="boundary-heading" clauses={["Present approved interaction.", "Keep native execution close to the target."]} />
+        </div>
+        <div class="split-copy">
+          <p>The User Portal carries the approved presentation. The selected Resource Edge validates scoped authority, materializes an eligible administrator-approved runtime, owns the native target connection, and reconciles the live capabilities allowed for that session.</p>
+          <p>View, control, clipboard, upload, download, duration, recording, and related capabilities depend on the selected protocol and implementation. Crossings remain separate operations; the session ends through an explicit lifecycle decision.</p>
+        </div>
+      </div>
+      <div class="product-visual-context">
+        <ProductVisual variant="secure" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-white" aria-labelledby="workflow-heading" data-content-concept="workflow">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Illustrative workflow</p>
+        <Headline as="h2" id="workflow-heading" clauses={["Third-party maintenance without a standing foothold."]} />
+        <p class="illustrative-note">Illustrative workflow pattern, not customer evidence or a product demonstration.</p>
+      </div>
+      <WorkflowFacts items={maintenanceFacts} />
+      <a class="text-link section-link" href="/workflows/#third-party-maintenance">Review the third-party maintenance pattern <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="scope-heading">
+    <div class="section-inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Product boundary and current fit</p>
+          <Headline as="h2" id="scope-heading" clauses={["Govern the protected-system session.", "Keep the surrounding controls explicit."]} />
+        </div>
+        <div class="split-copy">
+          <p>Secure Workspace governs the selected presentation, native connection, live session capabilities, explicit crossings, duration, and attributable session evidence. Surrounding identity, network, endpoint, target-permission, and customer operating controls retain their own responsibilities.</p>
+          <p>It can coexist with VPN, ZTNA, SASE, VDI, DaaS, PAM, endpoint security, and target controls; it does not claim to replace the complete access or endpoint-security stack.</p>
+          <div class="inline-links">
+            <a class="text-link" href="/technology/architecture/">Review Architecture <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/security/">Review Security <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      <CurrentFit />
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Bring the protected system.", "Define the task boundary."]}
+    body="Describe the result, worker, target, interaction, crossings, duration, evidence, and standing access the workflow should avoid. Do not include sensitive operational material."
+  />
+</BaseLayout>

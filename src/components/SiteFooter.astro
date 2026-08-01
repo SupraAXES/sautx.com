@@ -1,0 +1,25 @@
+---
+import {
+  legalNavigation,
+} from "../data/navigation";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <img src="/brand/wordmark-reverse.svg" alt="SautX" width="210" height="97" loading="lazy" />
+      <p>Governed work for people and AI agents.</p>
+    </div>
+
+    <div class="footer-meta">
+      <p>© {year} SupraAXES Technologies, Inc. SautX is a brand of SupraAXES Technologies, Inc.</p>
+      <nav aria-label="Legal">
+        {legalNavigation.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</footer>

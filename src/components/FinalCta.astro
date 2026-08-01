@@ -1,0 +1,39 @@
+---
+import Headline from "./Headline.astro";
+
+interface Props {
+  title: readonly [string, ...string[]];
+  body?: string;
+  action?: string;
+  href?: string;
+  actionKind?: "anchor" | "internal" | "email" | "external";
+}
+
+const {
+  title,
+  body = "Contact SautX about product fit, a workflow, technology, security, the company, a partnership, or investment.",
+  action = "Contact SautX",
+  href = "/contact/",
+  actionKind = "internal",
+} = Astro.props;
+
+const actionSymbol = {
+  anchor: "↓",
+  internal: "→",
+  email: "↗",
+  external: "↗",
+}[actionKind];
+---
+
+<section class="final-cta">
+  <div>
+    <p class="eyebrow">Start with the work</p>
+    <Headline as="h2" clauses={title} />
+  </div>
+  <div>
+    <p>{body}</p>
+    <a class="button button-light" href={href}>
+      {action}<span aria-hidden="true">{actionSymbol}</span>
+    </a>
+  </div>
+</section>

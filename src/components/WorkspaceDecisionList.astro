@@ -1,0 +1,56 @@
+---
+interface Props {
+  selector?: boolean;
+}
+
+const { selector = false } = Astro.props;
+
+const options = [
+  {
+    destination: "/secure-workspace/",
+    happens: "An existing protected application, server, desktop, or web resource",
+    choice: "Secure Workspace",
+    result: "Governed interaction without a broad surrounding foothold",
+  },
+  {
+    destination: "/agentic-workspace/",
+    happens: "Selected data, models, tools, compute, sandboxes, or endpoints",
+    choice: "Agentic Workspace",
+    result: "Request-scoped execution with private work and explicit publication",
+  },
+  {
+    destination: "/products/#comparison",
+    happens: "Agent preparation followed by protected human review or action",
+    choice: "Use both",
+    result: "A governed handoff across agentic execution and protected interaction",
+  },
+] as const;
+---
+
+<ul
+  class="workspace-decision-list"
+  data-workspace-selector={selector ? "" : undefined}
+  aria-label={selector ? "SautX workspace selection" : undefined}
+>
+  {
+    options.map((option) => (
+      <li class="workspace-decision-item">
+        <a href={option.destination}>
+          <span class="workspace-decision-field">
+            <span class="workspace-decision-label">Work happens in</span>
+            <span>{option.happens}</span>
+          </span>
+          <strong class="workspace-decision-field">
+            <span class="workspace-decision-label">Choose</span>
+            <span>{option.choice}</span>
+          </strong>
+          <span class="workspace-decision-field workspace-decision-result">
+            <span class="workspace-decision-label">Typical result</span>
+            <span>{option.result}</span>
+          </span>
+          <span class="workspace-decision-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
