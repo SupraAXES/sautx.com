@@ -1,0 +1,42 @@
+---
+import Headline from "./Headline.astro";
+
+interface Props {
+  id: string;
+  label?: string;
+  title: readonly [string, ...string[]];
+  body: string;
+  points?: readonly string[];
+  concept?: string;
+}
+
+const {
+  id,
+  label = "Direct answer",
+  title,
+  body,
+  points = [],
+  concept,
+} = Astro.props;
+---
+
+<section
+  class="answer-section"
+  aria-labelledby={id}
+  data-content-concept={concept}
+>
+  <div class="answer-inner">
+    <div>
+      <p class="eyebrow">{label}</p>
+      <Headline as="h2" id={id} clauses={title} />
+    </div>
+    <div class="answer-copy">
+      <p>{body}</p>
+      {points.length > 0 && (
+        <ul>
+          {points.map((point) => <li>{point}</li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>

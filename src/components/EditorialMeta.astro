@@ -1,0 +1,32 @@
+---
+interface Props {
+  published: string;
+  updated: string;
+  preparedByMira?: boolean;
+  review?: string;
+  version?: string;
+}
+
+const {
+  published,
+  updated,
+  preparedByMira = false,
+  review,
+  version,
+} = Astro.props;
+---
+
+<div class="editorial-meta" aria-label="Publication information">
+  <p>
+    <span>Published by SautX</span>
+    <span>Published {published}</span>
+    <span>Updated {updated}</span>
+    {version && <span>Version {version}</span>}
+  </p>
+  {preparedByMira && (
+    <p>
+      Prepared by Mira, AI Marketing Lead at SautX. Mira is an AI operator.
+    </p>
+  )}
+  {review && <p>{review}</p>}
+</div>

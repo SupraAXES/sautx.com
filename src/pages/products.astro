@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AnswerBlock from "../components/AnswerBlock.astro";
 import CurrentFit from "../components/CurrentFit.astro";
 import FinalCta from "../components/FinalCta.astro";
 import Headline from "../components/Headline.astro";
@@ -20,6 +21,10 @@ const comparisons = [
 <BaseLayout
   title="SautX products | Two workspaces, one bounded task"
   description="Choose SautX Secure Workspace, Agentic Workspace, or both according to where and how the sensitive work executes."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Products", href: "/products/" },
+  ]}
 >
   <PageHero
     eyebrow="SautX products"
@@ -28,6 +33,18 @@ const comparisons = [
     action="Choose the workspace"
     actionHref="#decision"
     actionKind="anchor"
+  />
+
+  <AnswerBlock
+    id="products-answer"
+    title={["One governed-work product family.", "Two execution shapes."]}
+    body="SautX Secure Workspace governs a session inside an existing protected system. SautX Agentic Workspace assembles selected data, models, tools, compute, applications, or endpoints for one request. Users start with the task, administrators define the boundary, and SautX automatically composes approved infrastructure into a governed workspace."
+    points={[
+      "Choose Secure Workspace for protected-system interaction.",
+      "Choose Agentic Workspace for selected AI-assisted execution and private work.",
+      "Use both only when the workflow crosses into a separately governed protected-system session.",
+      "Automation depends on configured eligibility, policy, resource, provider, runtime, integration, Site, deployment, and release; it does not imply independent inference, zero administration, instant readiness, or support for every resource.",
+    ]}
   />
 
   <section id="decision" class="section section-white" aria-labelledby="decision-heading" data-content-concept="selector">
@@ -51,7 +68,7 @@ const comparisons = [
         <div class="product-copy">
           <p class="eyebrow">SautX Secure Workspace</p>
           <h3>Work through a protected system without a standing foothold.</h3>
-          <p>Materializes the approved application or protocol interaction for a governed session close to the protected target. The worker receives the approved presentation and controls while native execution and enforcement remain at the Resource Edge.</p>
+          <p>For a supported implementation, Secure Workspace materializes the approved application or protocol interaction for a governed session close to the protected target. The worker receives the currently allowed presentation and controls while native execution and enforcement remain at the Resource Edge.</p>
           <ul class="plain-list">
             <li>Employees, administrators, partners, and vendors</li>
             <li>Privileged maintenance, support, BYOD, legacy, isolated web, and distributed resources</li>
@@ -65,7 +82,7 @@ const comparisons = [
         <div class="product-copy">
           <p class="eyebrow">SautX Agentic Workspace</p>
           <h3>Assemble selected resources for one request.</h3>
-          <p>Materializes selected model, sandbox, application, or endpoint execution with the private files and tools required for the work. Private Session state remains separate from the shared Workspace until an allowed publication occurs.</p>
+          <p>For a supported implementation, Agentic Workspace materializes selected model, sandbox, application, or endpoint execution with the eligible private files and tools selected for the work. Private Session state remains separate from shared Workspace state until an allowed publication occurs.</p>
           <ul class="plain-list">
             <li>People and approved AI agents</li>
             <li>Engineering, infrastructure, and sensitive-data analysis</li>

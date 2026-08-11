@@ -9,9 +9,11 @@ const scriptDir = dirname(fileURLToPath(import.meta.url));
 const rootDir = resolve(scriptDir, "..");
 const publicBrandDir = join(rootDir, "public", "brand");
 const publicFontDir = join(rootDir, "public", "fonts");
+const publicArchitectureDir = join(rootDir, "public", "architecture");
 
 mkdirSync(publicBrandDir, { recursive: true });
 mkdirSync(publicFontDir, { recursive: true });
+mkdirSync(publicArchitectureDir, { recursive: true });
 
 const assets = [
   ["brand/identity/master/wordmark-primary.svg", "wordmark-primary.svg"],
@@ -34,6 +36,15 @@ for (const [source, destination] of assets) {
   copyFileSync(join(rootDir, source), join(publicBrandDir, destination));
 }
 
+const architectureAssets = [
+  ["brand/architecture/reference-flow.svg", "governed-work-reference-flow.svg"],
+  ["brand/architecture/symbol-library.svg", "paf-symbol-library.svg"],
+];
+
+for (const [source, destination] of architectureAssets) {
+  copyFileSync(join(rootDir, source), join(publicArchitectureDir, destination));
+}
+
 copyFileSync(
   join(rootDir, "brand/source/fonts/inter/Inter-Variable.ttf"),
   join(publicFontDir, "inter-variable.ttf"),
@@ -45,5 +56,5 @@ writeFileSync(
 );
 
 console.log(
-  `Synchronized ${assets.length} canonical brand assets, Inter, and response policy`,
+  `Synchronized ${assets.length} canonical brand assets, ${architectureAssets.length} architecture assets, Inter, and response policy`,
 );

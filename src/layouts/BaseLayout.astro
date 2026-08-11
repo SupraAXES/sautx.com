@@ -2,7 +2,18 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import { contactEmail } from "../data/contact";
+import { organizationProfiles } from "../data/site";
 import "../styles/global.css";
+
+interface BreadcrumbItem {
+  name: string;
+  href: string;
+}
+
+interface Creator {
+  name: string;
+  description: string;
+}
 
 interface Props {
   title: string;
@@ -11,6 +22,11 @@ interface Props {
   imageAlt?: string;
   ogType?: "website" | "article";
   robots?: string;
+  pageType?: "WebPage" | "Article" | "TechArticle";
+  datePublished?: string;
+  dateModified?: string;
+  breadcrumbs?: readonly BreadcrumbItem[];
+  creator?: Creator;
 }
 
 const {
@@ -20,33 +36,110 @@ const {
   imageAlt = "SautX governed work infrastructure",
   ogType = "website",
   robots,
+  pageType = "WebPage",
+  datePublished,
+  dateModified,
+  breadcrumbs = [],
+  creator,
 } = Astro.props;
 const isPublicSite = import.meta.env.PUBLIC_SITE_MODE === "public";
 const robotsContent = robots ?? (isPublicSite ? "index, follow" : "noindex, nofollow");
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const canonicalPath = Astro.url.pathname.startsWith("/404") ? "/404.html" : Astro.url.pathname;
+const canonical = new URL(canonicalPath, Astro.site);
 const socialImage = new URL(image, Astro.site);
+const organizationId = "https://sautx.com/#organization";
+const websiteId = "https://sautx.com/#website";
+const webpageId = `${canonical.href}#webpage`;
+const isArticle = pageType === "Article" || pageType === "TechArticle";
+
+if (isArticle && (!datePublished || !dateModified)) {
+  throw new Error(`${pageType} pages require datePublished and dateModified`);
+}
+
+const organization = {
+  "@type": "Organization",
+  "@id": organizationId,
+  name: "SautX",
+  legalName: "SupraAXES Technologies, Inc.",
+  url: "https://sautx.com/",
+  logo: {
+    "@type": "ImageObject",
+    url: "https://sautx.com/brand/icon-512.png",
+    width: 512,
+    height: 512,
+  },
+  email: contactEmail,
+  contactPoint: {
+    "@type": "ContactPoint",
+    email: contactEmail,
+    contactType: "general inquiries",
+    availableLanguage: "English",
+  },
+  sameAs: organizationProfiles,
+  description: "Governed work infrastructure for people and approved AI agents in sensitive environments.",
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": websiteId,
+  url: "https://sautx.com/",
+  name: "SautX",
+  publisher: { "@id": organizationId },
+};
+
+const page = {
+  "@type": pageType,
+  "@id": webpageId,
+  url: canonical.href,
+  name: title,
+  description,
+  isPartOf: { "@id": websiteId },
+  about: { "@id": organizationId },
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: socialImage.href,
+  },
+  ...(isArticle
+    ? {
+        headline: title,
+        datePublished,
+        dateModified,
+        author: { "@id": organizationId },
+        publisher: { "@id": organizationId },
+        image: socialImage.href,
+        ...(creator
+          ? {
+              contributor: {
+                "@type": "Thing",
+                name: creator.name,
+                description: creator.description,
+              },
+            }
+          : {}),
+      }
+    : {}),
+};
+
+const breadcrumb = breadcrumbs.length
+  ? {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical.href}#breadcrumb`,
+      itemListElement: breadcrumbs.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        item: new URL(item.href, Astro.site).href,
+      })),
+    }
+  : undefined;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://sautx.com/#organization",
-      name: "SautX",
-      legalName: "SupraAXES Technologies, Inc.",
-      url: "https://sautx.com/",
-      logo: "https://sautx.com/brand/icon-512.png",
-      email: contactEmail,
-      description: "Governed work infrastructure for people and approved AI agents in sensitive environments.",
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://sautx.com/#website",
-      url: "https://sautx.com/",
-      name: "SautX",
-      publisher: {
-        "@id": "https://sautx.com/#organization",
-      },
-    },
+    organization,
+    website,
+    page,
+    ...(breadcrumb ? [breadcrumb] : []),
   ],
 };
 ---

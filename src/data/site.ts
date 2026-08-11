@@ -1,16 +1,31 @@
 export const siteUrl = "https://sautx.com";
 
-export const publicRoutes = [
-  "/",
-  "/agentic-workspace/",
-  "/company/",
-  "/contact/",
-  "/insights/grant-the-task/",
-  "/privacy/",
-  "/products/",
-  "/secure-workspace/",
-  "/security/",
-  "/technology/",
-  "/technology/architecture/",
-  "/workflows/",
+export const organizationProfiles = [
+  "https://www.linkedin.com/company/sautxworkspace",
+  "https://x.com/SautxWorkspace",
+  "https://github.com/SupraAXES/sautx.com",
 ] as const;
+
+export const publicPages = [
+  { path: "/", lastModified: "2026-08-11" },
+  { path: "/agentic-workspace/", lastModified: "2026-08-11" },
+  { path: "/company/", lastModified: "2026-08-11" },
+  { path: "/contact/", lastModified: "2026-08-11" },
+  { path: "/governed-work/", lastModified: "2026-08-11" },
+  { path: "/insights/grant-the-task/", lastModified: "2026-08-11" },
+  { path: "/privacy/", lastModified: "2026-08-01" },
+  { path: "/products/", lastModified: "2026-08-11" },
+  { path: "/resources/governed-work-assessment/", lastModified: "2026-08-11" },
+  { path: "/secure-workspace/", lastModified: "2026-08-11" },
+  { path: "/security/", lastModified: "2026-08-11" },
+  { path: "/solutions/ai-agent-access-governance/", lastModified: "2026-08-11" },
+  { path: "/solutions/secure-third-party-access/", lastModified: "2026-08-11" },
+  { path: "/technology/", lastModified: "2026-08-11" },
+  { path: "/technology/architecture/", lastModified: "2026-08-11" },
+  { path: "/technology/current-fit/", lastModified: "2026-08-11" },
+  { path: "/workflows/", lastModified: "2026-08-11" },
+  { path: "/workflows/protected-data-analysis/", lastModified: "2026-08-11" },
+  { path: "/workflows/third-party-maintenance/", lastModified: "2026-08-11" },
+] as const;
+
+export const publicRoutes = publicPages.map(({ path }) => path);

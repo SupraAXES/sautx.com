@@ -13,6 +13,7 @@
     "build:preview": "PUBLIC_SITE_MODE=preview astro check && PUBLIC_SITE_MODE=preview astro build && python3 scripts/audit-site.py --mode preview",
     "deploy:cloudflare": "pnpm build && wrangler deploy && wrangler deploy --config wrangler-www.jsonc",
     "deploy:supraaxes-redirect": "wrangler deploy --config wrangler-supraaxes.jsonc",
+    "submit:indexnow": "node scripts/submit-indexnow.mjs",
     "preview": "astro preview"
   },
   "devDependencies": {

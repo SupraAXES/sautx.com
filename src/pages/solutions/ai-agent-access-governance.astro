@@ -1,0 +1,99 @@
+---
+import AnswerBlock from "../../components/AnswerBlock.astro";
+import CurrentFit from "../../components/CurrentFit.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import Headline from "../../components/Headline.astro";
+import PageHero from "../../components/PageHero.astro";
+import SourceList from "../../components/SourceList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const sources = [
+  {
+    publisher: "NIST",
+    title: "Identity and authority of software and AI agents",
+    href: "https://www.nist.gov/news-events/news/2026/02/new-concept-paper-identity-and-authority-software-agents",
+  },
+  {
+    publisher: "Microsoft",
+    title: "Least privilege for AI agents",
+    href: "https://learn.microsoft.com/en-us/security/zero-trust/sfi/least-privilege-for-ai-agents",
+  },
+  {
+    publisher: "OWASP",
+    title: "AI Agent Security Cheat Sheet",
+    href: "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="AI agent access governance for sensitive work | SautX"
+  description="Evaluate and bound an AI agent's effective authority across identity, data, credentials, tools, execution, endpoints, outputs, and lifecycle."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Solutions", href: "/solutions/ai-agent-access-governance/" },
+    { name: "AI agent access governance", href: "/solutions/ai-agent-access-governance/" },
+  ]}
+>
+  <PageHero
+    eyebrow="AI agent access governance"
+    title={["Give the agent the task.", "Keep authority request-specific."]}
+    lede="An AI agent's authority is the combination of identity, data, credentials, tools, routes, execution, endpoints, and output paths available to the request—not only the model call."
+    action="Evaluate effective authority"
+    actionHref="#answer"
+    actionKind="anchor"
+  />
+
+  <AnswerBlock
+    id="answer"
+    title={["Govern the complete request, not one permission in isolation."]}
+    body="AI agent access governance defines who or what is acting, the result required, the resources and actions allowed, the duration and route, the review or control points, and the outputs that may cross the boundary. Durable policy should remain outside the agent and runtime."
+    points={[
+      "Scope data, tools, models, compute, applications, endpoints, and output paths together.",
+      "Require separate authorization for review, publication, or high-impact actions where policy calls for it.",
+      "Connect material decisions and actions to the request and its lifecycle.",
+    ]}
+    concept="ai-agent-governance-answer"
+  />
+
+  <section class="section section-white" aria-labelledby="authority-heading">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Effective authority</p>
+        <Headline as="h2" id="authority-heading" clauses={["Ask what the complete request can reach and do."]} />
+      </div>
+      <div class="fact-line"><h3>Identity and delegation</h3><p>Which human, service, or agent identity acts, and under whose approved authority?</p></div>
+      <div class="fact-line"><h3>Resources and execution</h3><p>Which files, data views, models, tools, credentials, mounts, applications, compute, sandboxes, and endpoints are selected?</p></div>
+      <div class="fact-line"><h3>Actions and routes</h3><p>Which operations, network destinations, protected systems, review points, and control transfers are available?</p></div>
+      <div class="fact-line"><h3>Outputs and lifecycle</h3><p>What may be published or transferred, who approves it, when authority ends, and what evidence remains?</p></div>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="sautx-heading">
+    <div class="section-inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">SautX Agentic Workspace</p>
+          <Headline as="h2" id="sautx-heading" clauses={["Resolve centrally.", "Validate where work runs."]} />
+        </div>
+        <div class="split-copy">
+          <p>Admin owns durable identity, policy, eligible resources, routing, lifecycle, and evidence relationships. The User Portal presents the approved work. The selected Resource Edge and Site validate scoped authority and materialize eligible execution.</p>
+          <p>Agentic Workspace separates private Session work from shared Workspace state and treats publication as an explicit operation. Exact controls and integrations vary by implementation.</p>
+          <a class="text-link" href="/agentic-workspace/">Review Agentic Workspace <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <CurrentFit detailed />
+    </div>
+  </section>
+
+  <section class="content-page">
+    <div class="content-inner">
+      <SourceList sources={sources} />
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Bring one AI-assisted task.", "Map its effective authority."]}
+    body="Describe the non-sensitive result, actors, selected resources, actions, review, outputs, lifecycle, and ambient authority the request should avoid."
+  />
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AnswerBlock from "../components/AnswerBlock.astro";
 import CurrentFit from "../components/CurrentFit.astro";
 import FinalCta from "../components/FinalCta.astro";
 import Headline from "../components/Headline.astro";
@@ -38,14 +39,30 @@ const maintenanceFacts = [
 <BaseLayout
   title="SautX Secure Workspace | Governed protected-system work"
   description="Give employees, administrators, partners, and vendors the protected system and controls a task requires while access remains bounded to the session."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Products", href: "/products/" },
+    { name: "Secure Workspace", href: "/secure-workspace/" },
+  ]}
 >
   <ProductHero
     lockup="/brand/lockup-secure-workspace-reverse.svg"
     lockupAlt="SautX Secure Workspace"
     title={["Work inside the protected system.", "Avoid a standing foothold."]}
-    lede="Give a person the approved application, server, desktop, or web resource required for the task—ready through the workspace without local provisioning. Keep native execution and enforcement close to the protected target."
+    lede="For supported workflows, give a person the approved application, server, desktop, or web resource required for the task—ready through the workspace without worker-managed local installation or runtime configuration. Keep native execution and enforcement close to the protected target."
     action="See where Secure Workspace fits"
     actionHref="#fit"
+  />
+
+  <AnswerBlock
+    id="secure-answer"
+    title={["Govern remote work inside an existing protected system."]}
+    body="Secure Workspace is SautX's workspace for employees, administrators, partners, and vendors who need an approved application, server, desktop, or web resource. It presents the permitted interaction through a supported browser while the selected Resource Edge owns the native connection and enforces current session capabilities close to the target."
+    points={[
+      "Good fit: secure third-party access, privileged maintenance, support, and restricted or legacy systems.",
+      "Not the primary fit: selected AI models, data, tools, and compute that do not require a separate protected-system session.",
+      "Implementation-dependent: protocol support, controls, recording, transfer, endpoint requirements, and deployment.",
+    ]}
   />
 
   <section id="fit" class="section section-white" aria-labelledby="fit-heading" data-content-concept="fit">

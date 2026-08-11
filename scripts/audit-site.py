@@ -46,14 +46,21 @@ REQUIRED_ROUTES = {
     "/agentic-workspace/",
     "/company/",
     "/contact/",
+    "/governed-work/",
     "/insights/grant-the-task/",
     "/privacy/",
     "/products/",
+    "/resources/governed-work-assessment/",
     "/secure-workspace/",
     "/security/",
+    "/solutions/ai-agent-access-governance/",
+    "/solutions/secure-third-party-access/",
     "/technology/",
     "/technology/architecture/",
+    "/technology/current-fit/",
     "/workflows/",
+    "/workflows/protected-data-analysis/",
+    "/workflows/third-party-maintenance/",
 }
 PUBLIC_REQUIRED_FILES = {
     "404.html",
@@ -61,11 +68,13 @@ PUBLIC_REQUIRED_FILES = {
     "sitemap.xml",
     ".well-known/security.txt",
     "_headers",
+    "1a42d00ab52c9ca27fb70871e2e418e7.txt",
 }
 REQUIRED_ROUTE_TERMS = {
     "/": {
         "governed work infrastructure for sensitive environments": "Homepage must state the category",
         "complete sensitive work. without broad access.": "Homepage must state the customer outcome",
+        "sautx makes the task—not the environment—the unit of governance": "Homepage must state the approved category-level difference",
         "make more sensitive work feasible": "Homepage must state the first customer benefit",
         "reduce unnecessary standing authority and data movement": "Homepage must state the second customer benefit",
         "one coherent task experience": "Homepage must state the third customer benefit",
@@ -111,10 +120,12 @@ REQUIRED_ROUTE_TERMS = {
         "ai sandbox, agent runtime": "Products must include the qualified generic AI runtime comparison",
         "materializes the approved application or protocol interaction": "Products must explain Secure materialization",
         "materializes selected model, sandbox, application, or endpoint": "Products must explain Agentic materialization",
+        "automatically composes approved infrastructure into a governed workspace": "Products must state the approved configured-composition claim",
+        "automation depends on configured eligibility": "Products must retain the configured-composition qualification",
     },
     "/secure-workspace/": {
         "administrator-approved image": "Secure Workspace must explain eligible application materialization",
-        "without local provisioning": "Secure Workspace must qualify the endpoint setup advantage",
+        "without worker-managed local installation or runtime configuration": "Secure Workspace must qualify the endpoint setup advantage",
         "materialize": "Secure Workspace lifecycle must include materialization",
         "third-party maintenance": "Secure Workspace must include its product-specific workflow",
     },
@@ -126,6 +137,41 @@ REQUIRED_ROUTE_TERMS = {
     },
     "/insights/grant-the-task/": {
         "reviewing those permissions separately": "The insight must explain indirect authority composition",
+    },
+    "/governed-work/": {
+        "governed work is an operating model": "The category page must give a direct definition",
+        "begin with the required result": "The category page must begin from the task outcome",
+        "no unnecessary standing authority": "The category page must state the authority boundary",
+    },
+    "/solutions/ai-agent-access-governance/": {
+        "an ai agent's authority is the combination": "The solution page must define effective agent authority",
+        "durable policy should remain outside the agent and runtime": "The solution page must state the policy boundary",
+        "exact controls and integrations vary by implementation": "The solution page must qualify implementation scope",
+    },
+    "/solutions/secure-third-party-access/": {
+        "avoid a standing foothold": "The solution page must state the standing-access outcome",
+        "provide the protected-system session the task requires": "The solution page must give a direct answer",
+        "does not claim to replace": "The solution page must retain surrounding-stack responsibility",
+    },
+    "/workflows/protected-data-analysis/": {
+        "illustrative workflow pattern, not customer evidence or a product demonstration": "The focused workflow must carry its evidence qualification",
+        "review and publication remain explicit operations": "The focused workflow must state the output boundary",
+    },
+    "/workflows/third-party-maintenance/": {
+        "illustrative workflow pattern, not customer evidence or a product demonstration": "The focused workflow must carry its evidence qualification",
+        "close the session boundary": "The focused workflow must state closeout",
+    },
+    "/resources/governed-work-assessment/": {
+        "the website does not collect the answers": "The worksheet must state its privacy behavior",
+        "do not enter credentials": "The worksheet must warn against sensitive input",
+        "authority to avoid": "The worksheet must evaluate unnecessary authority",
+    },
+    "/technology/current-fit/": {
+        "capability and qualification stay together": "The fit matrix must keep scope and qualifications together",
+        "does not establish that a particular capability is available": "The fit matrix must reject implied availability",
+        "not a contract, service-level commitment, certification": "The fit matrix must state its legal and assurance boundary",
+        "automatically composes approved infrastructure into a governed workspace": "The fit matrix must include configured workspace composition",
+        "automation depends on configured eligibility": "The fit matrix must attach the configured-composition qualification",
     },
 }
 REQUIRED_CONTENT_CONCEPTS = {
@@ -155,6 +201,25 @@ REQUIRED_CONTENT_CONCEPTS = {
         "current-fit",
     },
     "/workflows/": {"workflow-examples", "evaluation", "current-fit"},
+    "/governed-work/": {"category-definition"},
+    "/solutions/ai-agent-access-governance/": {
+        "ai-agent-governance-answer",
+        "current-fit",
+    },
+    "/solutions/secure-third-party-access/": {
+        "third-party-access-answer",
+        "current-fit",
+    },
+    "/workflows/protected-data-analysis/": {
+        "protected-data-answer",
+        "current-fit",
+    },
+    "/workflows/third-party-maintenance/": {
+        "third-party-maintenance-answer",
+        "current-fit",
+    },
+    "/resources/governed-work-assessment/": {"assessment"},
+    "/technology/current-fit/": {"current-fit"},
     "/technology/architecture/": {
         "responsibility-model",
         "lifecycle",
@@ -180,8 +245,13 @@ SHARED_CONTENT_CONCEPT_OWNERS = {
         "/products/",
         "/secure-workspace/",
         "/security/",
+        "/solutions/ai-agent-access-governance/",
+        "/solutions/secure-third-party-access/",
         "/technology/architecture/",
+        "/technology/current-fit/",
         "/workflows/",
+        "/workflows/protected-data-analysis/",
+        "/workflows/third-party-maintenance/",
     },
     "evaluation": {"/", "/workflows/"},
     "fit": {"/secure-workspace/", "/agentic-workspace/"},
@@ -516,10 +586,16 @@ def main():
     if not robots_file.exists():
         errors.append(f"{args.mode.title()} build is missing robots.txt")
     elif public_mode:
-        if "Disallow: /" in robots_text:
-            errors.append("Public robots.txt must not disallow the entire site")
+        if "User-agent: *\nAllow: /" not in robots_text:
+            errors.append("Public robots.txt must allow general discovery")
         if "Sitemap: https://sautx.com/sitemap.xml" not in robots_text:
             errors.append("Public robots.txt must identify the canonical sitemap")
+        if "User-agent: OAI-SearchBot\nAllow: /" not in robots_text:
+            errors.append("Public robots.txt must allow OAI-SearchBot")
+        if "User-agent: ChatGPT-User\nAllow: /" not in robots_text:
+            errors.append("Public robots.txt must allow ChatGPT-User")
+        if "User-agent: GPTBot\nDisallow: /" not in robots_text:
+            errors.append("Public robots.txt must keep the training-crawler policy explicit")
     elif "Disallow: /" not in robots_text:
         errors.append("Private preview robots.txt must disallow all crawling")
     if public_mode:
@@ -564,8 +640,6 @@ def main():
         elif not parser.headings or not parser.headings[0].strip():
             errors.append(f"{route}: h1 must have an accessible name")
         expected_canonical = f"https://sautx.com{route}"
-        if route == "/404.html":
-            expected_canonical = "https://sautx.com/404/"
         if parser.canonical != expected_canonical:
             errors.append(
                 f"{route}: expected canonical {expected_canonical!r}, "
@@ -764,22 +838,13 @@ def main():
     workflow_page = DIST / "workflows" / "index.html"
     if workflow_page.exists():
         workflow_text = workflow_page.read_text(encoding="utf-8").lower()
-        for label in (
-            "required result",
-            "actors",
-            "selected capability",
-            "authority to avoid",
-            "crossings",
-            "evidence",
-        ):
-            field_count = len(
-                re.findall(rf"<dt>\s*{re.escape(label)}\s*</dt>", workflow_text)
+        if "data-workflow-directory" not in workflow_text:
+            errors.append("/workflows/: missing semantic workflow-directory marker")
+        workflow_count = workflow_text.count("data-workflow-entry")
+        if workflow_count != 6:
+            errors.append(
+                f"/workflows/: expected six concise workflow-directory entries, found {workflow_count}"
             )
-            if field_count != 6:
-                errors.append(
-                    f"/workflows/: expected six {label!r} fields, "
-                    f"found {field_count}"
-                )
 
     if public_mode:
         sitemap_file = DIST / "sitemap.xml"

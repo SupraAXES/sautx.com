@@ -1,0 +1,105 @@
+---
+import AnswerBlock from "../../components/AnswerBlock.astro";
+import CurrentFit from "../../components/CurrentFit.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import Headline from "../../components/Headline.astro";
+import PageHero from "../../components/PageHero.astro";
+import SourceList from "../../components/SourceList.astro";
+import WorkflowFacts from "../../components/WorkflowFacts.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const workflowFacts = [
+  { term: "Required result", description: "Answer one bounded financial, healthcare, scientific, legal, engineering, or business question and prepare a reviewable result." },
+  { term: "Actors", description: "Approved analyst or AI agent, data owner, reviewer, and output approver." },
+  { term: "Selected capability", description: "Defined data view, approved models and tools, bounded compute, private work state, and an allowed result path." },
+  { term: "Authority to avoid", description: "Broad storage access, reusable credentials, uncontrolled copies, unrestricted tools or network reach, and automatic publication." },
+  { term: "Crossings", description: "Selected data input, model and tool operations, review, artifact publication, approved destination, and closure." },
+  { term: "Evidence", description: "Requester, data and execution selection, material operations, review, publication decision, artifact reference, and closure." },
+] as const;
+
+const sources = [
+  {
+    publisher: "NIST",
+    title: "Identity and authority of software and AI agents",
+    href: "https://www.nist.gov/news-events/news/2026/02/new-concept-paper-identity-and-authority-software-agents",
+  },
+  {
+    publisher: "Microsoft",
+    title: "Least privilege for AI agents",
+    href: "https://learn.microsoft.com/en-us/security/zero-trust/sfi/least-privilege-for-ai-agents",
+  },
+  {
+    publisher: "OWASP",
+    title: "AI Agent Security Cheat Sheet",
+    href: "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Protected-data analysis with bounded AI access | SautX"
+  description="Structure one protected-data analysis question around a defined data view, approved models and tools, bounded compute, review, and controlled publication."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Workflow examples", href: "/workflows/" },
+    { name: "Protected-data analysis", href: "/workflows/protected-data-analysis/" },
+  ]}
+>
+  <PageHero
+    eyebrow="Protected-data analysis"
+    title={["Analyze selected data.", "Answer one bounded question."]}
+    lede="A protected-data analysis workflow defines the question, data view, actors, models, tools, compute, review, output path, and lifecycle before execution begins."
+    action="Review the workflow"
+    actionHref="#answer"
+    actionKind="anchor"
+  />
+
+  <AnswerBlock
+    id="answer"
+    title={["Select the data and execution for the question,", "not the surrounding environment."]}
+    body="The workflow gives an approved analyst or AI agent a defined data view and the eligible models, tools, compute, and private work state required to produce a reviewable result. Review and publication remain explicit operations, and the pattern avoids treating broad storage access or automatic sharing as prerequisites."
+    points={[
+      "Illustrative workflow pattern, not customer evidence or a product demonstration.",
+      "Primary SautX fit: Agentic Workspace.",
+      "Use both products only when the workflow crosses into a separately governed protected-system session.",
+    ]}
+    concept="protected-data-answer"
+  />
+
+  <section class="section section-white" aria-labelledby="facts-heading">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Workflow definition</p>
+        <Headline as="h2" id="facts-heading" clauses={["Define the result, authority, crossings, and evidence together."]} />
+      </div>
+      <WorkflowFacts items={workflowFacts} />
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="questions-heading">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Evaluation questions</p>
+        <Headline as="h2" id="questions-heading" clauses={["Check what the analysis actually required."]} />
+      </div>
+      <div class="question-list">
+        <p><span>01</span>Could the question be answered from a smaller or derived data view?</p>
+        <p><span>02</span>Which credentials, tools, network routes, and output paths were reachable together?</p>
+        <p><span>03</span>What remained private, what was reviewed, and what crossed to a shared destination?</p>
+        <p><span>04</span>Did authority and temporary work state end when the request closed?</p>
+      </div>
+      <CurrentFit detailed />
+    </div>
+  </section>
+
+  <section class="content-page">
+    <div class="content-inner">
+      <SourceList sources={sources} />
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Bring one analysis question.", "Define its data and output boundary."]}
+    body="Share only non-sensitive context about the question, actors, data category, models, tools, review, publication, and authority the task should avoid."
+  />
+</BaseLayout>

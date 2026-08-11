@@ -1,0 +1,107 @@
+---
+import EditorialMeta from "../../components/EditorialMeta.astro";
+import PageHero from "../../components/PageHero.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Governed work assessment worksheet | SautX"
+  description="A form-free worksheet for defining a sensitive task, its required capability, authority to avoid, crossings, outputs, lifecycle, evidence, and product fit."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Resources", href: "/resources/governed-work-assessment/" },
+    { name: "Governed work assessment", href: "/resources/governed-work-assessment/" },
+  ]}
+>
+  <PageHero
+    eyebrow="Governed work assessment"
+    title={["Define the result.", "Draw the boundary around it."]}
+    lede="Use this form-free worksheet to evaluate one non-sensitive workflow before selecting a SautX workspace or changing an access path. Print or save it locally; the website does not collect the answers."
+    action="Start the worksheet"
+    actionHref="#worksheet"
+    actionKind="anchor"
+  />
+
+  <article id="worksheet" class="content-page" data-content-concept="assessment">
+    <div class="content-inner">
+      <EditorialMeta published="August 11, 2026" updated="August 11, 2026" version="1.0" />
+      <p class="notice"><strong>Do not enter credentials, personal data, customer data, source code, system configurations, logs, or other sensitive operational content.</strong> This static page has no form and does not submit or store worksheet answers.</p>
+
+      <section class="worksheet-section" aria-labelledby="result-heading">
+        <p class="eyebrow">01 · Result</p>
+        <h2 id="result-heading">What must be completed?</h2>
+        <ul class="worksheet-fields">
+          <li>Required result and acceptance condition</li>
+          <li>Business or operational owner</li>
+          <li>Deadline, duration, and close condition</li>
+        </ul>
+      </section>
+
+      <section class="worksheet-section" aria-labelledby="actors-heading">
+        <p class="eyebrow">02 · Actors</p>
+        <h2 id="actors-heading">Who or what performs, approves, and reviews the work?</h2>
+        <ul class="worksheet-fields">
+          <li>Approved people, services, and AI agents</li>
+          <li>Requester, approver, reviewer, and accountable owner</li>
+          <li>Identity, delegation, and human-control requirements</li>
+        </ul>
+      </section>
+
+      <section class="worksheet-section" aria-labelledby="capability-heading">
+        <p class="eyebrow">03 · Selected capability</p>
+        <h2 id="capability-heading">What does the task actually require?</h2>
+        <ul class="worksheet-fields">
+          <li>Applications, systems, data views, files, models, tools, compute, sandboxes, and endpoints</li>
+          <li>Allowed operations and current capability ceilings</li>
+          <li>Approved route, execution location, and output destination</li>
+        </ul>
+      </section>
+
+      <section class="worksheet-section" aria-labelledby="avoid-heading">
+        <p class="eyebrow">04 · Authority to avoid</p>
+        <h2 id="avoid-heading">Which surrounding authority is not justified?</h2>
+        <ul class="worksheet-fields">
+          <li>Standing network, credential, filesystem, storage, tool, or endpoint reach</li>
+          <li>Uncontrolled copies, open-ended transfer, or automatic publication</li>
+          <li>Authority that exceeds or outlives the defined task</li>
+        </ul>
+      </section>
+
+      <section class="worksheet-section" aria-labelledby="crossings-heading">
+        <p class="eyebrow">05 · Crossings and outputs</p>
+        <h2 id="crossings-heading">What may enter, leave, or change?</h2>
+        <ul class="worksheet-fields">
+          <li>Clipboard, upload, download, data input, credential use, tool calls, and protected-system actions</li>
+          <li>Review, control transfer, publication, artifact reference, and approved destinations</li>
+          <li>Exceptional inspection or recording, with separate purpose and authorization</li>
+        </ul>
+      </section>
+
+      <section class="worksheet-section" aria-labelledby="evidence-heading">
+        <p class="eyebrow">06 · Lifecycle and evidence</p>
+        <h2 id="evidence-heading">How does the work close and remain attributable?</h2>
+        <ul class="worksheet-fields">
+          <li>Request, policy decision, selected resources, route, and granted capabilities</li>
+          <li>Material operations, review decisions, crossings, output, and outcome</li>
+          <li>Expiry, teardown, residual-state handling, exceptions, and closure</li>
+        </ul>
+      </section>
+
+      <section class="worksheet-section" aria-labelledby="fit-heading">
+        <p class="eyebrow">07 · Workspace fit</p>
+        <h2 id="fit-heading">Where does the work happen?</h2>
+        <ul class="worksheet-fields">
+          <li>Existing protected application, server, desktop, or web resource → consider Secure Workspace</li>
+          <li>Selected data, models, tools, compute, applications, sandboxes, or endpoints → consider Agentic Workspace</li>
+          <li>Separate protected-system session after Agentic work → evaluate an explicit handoff between both</li>
+        </ul>
+      </section>
+
+      <button class="button button-dark print-action" type="button" data-print-workbook>Print or save as PDF <span aria-hidden="true">↗</span></button>
+    </div>
+  </article>
+
+  <script is:inline>
+    document.querySelector("[data-print-workbook]")?.addEventListener("click", () => window.print());
+  </script>
+</BaseLayout>

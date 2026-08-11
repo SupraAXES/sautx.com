@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AnswerBlock from "../components/AnswerBlock.astro";
 import CurrentFit from "../components/CurrentFit.astro";
 import FinalCta from "../components/FinalCta.astro";
 import Headline from "../components/Headline.astro";
@@ -38,6 +39,11 @@ const engineeringFacts = [
 <BaseLayout
   title="SautX Agentic Workspace | Request-scoped AI work"
   description="Give people and approved AI agents selected data, models, tools, compute, sandboxes, and endpoints while authority remains request-specific."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Products", href: "/products/" },
+    { name: "Agentic Workspace", href: "/agentic-workspace/" },
+  ]}
 >
   <ProductHero
     lockup="/brand/lockup-agentic-workspace-reverse.svg"
@@ -46,6 +52,17 @@ const engineeringFacts = [
     lede="Assemble selected files, models, tools, compute, sandboxes, and endpoints for one request. Keep private work, review, and publication under explicit boundaries."
     action="See where Agentic Workspace fits"
     actionHref="#fit"
+  />
+
+  <AnswerBlock
+    id="agentic-answer"
+    title={["Govern one AI-assisted request across its effective authority."]}
+    body="Agentic Workspace is SautX's governed workspace for people and approved AI agents using selected data, models, tools, compute, applications, sandboxes, or endpoints. It keeps durable policy outside the runtime and treats private work, review, publication, lifecycle, and evidence as parts of the same bounded request."
+    points={[
+      "Good fit: proprietary engineering, infrastructure analysis, and sensitive-data analysis.",
+      "Not the primary fit: a task that is only a separately governed session inside an existing protected system.",
+      "Implementation-dependent: models, tools, endpoints, live review or control, publication paths, and integrations.",
+    ]}
   />
 
   <section id="fit" class="section section-white" aria-labelledby="fit-heading" data-content-concept="fit">

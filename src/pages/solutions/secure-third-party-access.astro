@@ -1,0 +1,99 @@
+---
+import AnswerBlock from "../../components/AnswerBlock.astro";
+import CurrentFit from "../../components/CurrentFit.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import Headline from "../../components/Headline.astro";
+import PageHero from "../../components/PageHero.astro";
+import SourceList from "../../components/SourceList.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const sources = [
+  {
+    publisher: "CISA",
+    title: "Guide to Securing Remote Access Software",
+    href: "https://www.cisa.gov/resources-tools/resources/guide-securing-remote-access-software",
+  },
+  {
+    publisher: "NIST",
+    title: "Zero Trust Architecture (SP 800-207)",
+    href: "https://csrc.nist.gov/pubs/sp/800/207/final",
+  },
+  {
+    publisher: "NIST NCCoE",
+    title: "Implementing a Zero Trust Architecture (SP 1800-35)",
+    href: "https://csrc.nist.gov/pubs/sp/1800/35/final",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Secure third-party access without standing access | SautX"
+  description="Give an approved vendor or partner the named protected application and target required for a bounded task without defaulting to standing network access."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Solutions", href: "/solutions/secure-third-party-access/" },
+    { name: "Secure third-party access", href: "/solutions/secure-third-party-access/" },
+  ]}
+>
+  <PageHero
+    eyebrow="Secure third-party access"
+    title={["Let the vendor complete the task.", "Avoid a standing foothold."]}
+    lede="Third-party maintenance should begin with the named result, application, target, interaction, duration, transfer paths, and evidence—not broad admission to the surrounding environment."
+    action="Review the access boundary"
+    actionHref="#answer"
+    actionKind="anchor"
+  />
+
+  <AnswerBlock
+    id="answer"
+    title={["Provide the protected-system session the task requires."]}
+    body="Secure third-party access gives an approved vendor, partner, or support worker the specific protected-system interaction required for a bounded task. The surrounding identity, endpoint, network, and target controls still matter, but the selected workflow need not default to reusable target credentials or standing access to a wider environment."
+    points={[
+      "Name the worker, approver, application, target, duration, and intended result.",
+      "Decide view, control, clipboard, upload, download, recording, and closeout separately.",
+      "Retain attributable authorization, route, capability, crossing, and outcome evidence.",
+    ]}
+    concept="third-party-access-answer"
+  />
+
+  <section class="section section-white" aria-labelledby="boundary-heading">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Access boundary</p>
+        <Headline as="h2" id="boundary-heading" clauses={["Define the session before opening the route."]} />
+      </div>
+      <div class="fact-line"><h3>Required result</h3><p>Which maintenance, support, diagnostic, or recovery outcome must be completed, and who accepts it?</p></div>
+      <div class="fact-line"><h3>Named interaction</h3><p>Which application or protocol runtime, protected target, and current controls does the worker need?</p></div>
+      <div class="fact-line"><h3>Explicit crossings</h3><p>Which clipboard, upload, download, credential-use, target-change, recording, and output operations are allowed?</p></div>
+      <div class="fact-line"><h3>Session closeout</h3><p>When does the task end, which state is reconciled, and what evidence connects the approver, worker, target, actions, and outcome?</p></div>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="sautx-heading">
+    <div class="section-inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">SautX Secure Workspace</p>
+          <Headline as="h2" id="sautx-heading" clauses={["Present approved interaction.", "Keep native execution close to the target."]} />
+        </div>
+        <div class="split-copy">
+          <p>The User Portal presents assigned work and the controls currently allowed. The selected Resource Edge validates scoped authority, owns the native target connection, materializes an eligible administrator-approved runtime, and reconciles session closure.</p>
+          <p>Secure Workspace can coexist with VPN, ZTNA, SASE, PAM, VDI, DaaS, endpoint security, and target controls. It does not claim to replace the surrounding access or endpoint-security stack.</p>
+          <a class="text-link" href="/secure-workspace/">Review Secure Workspace <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <CurrentFit detailed />
+    </div>
+  </section>
+
+  <section class="content-page">
+    <div class="content-inner">
+      <SourceList sources={sources} />
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Bring one third-party task.", "Define the protected-system session."]}
+    body="Describe the non-sensitive result, worker, approver, application, target, controls, crossings, duration, evidence, and standing access the workflow should avoid."
+  />
+</BaseLayout>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" role="img" aria-labelledby="title desc">
+  <title id="title">SautX governed work reference flow</title>
+  <desc id="desc">A human or agent requests a Work Kit through the User Portal. Admin resolves scoped authority, the Resource Edge materializes work near a protected target, export crosses an explicit gate, and evidence returns to Admin.</desc>
+  <defs>
+    <marker id="navyArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#071A2B"/></marker>
+    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#155EEF"/></marker>
+    <marker id="cyanArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#14B8C8"/></marker>
+    <marker id="mintArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#52E3B6"/></marker>
+    <marker id="openArrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="m1 1 8 4-8 4" fill="none" stroke="#071A2B" stroke-width="1.8"/></marker>
+  </defs>
+  <rect width="1600" height="940" fill="#F4F8FA"/>
+  <text x="70" y="80" fill="#071A2B" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="46" font-weight="700">Grant the task, not the environment</text>
+  <text x="72" y="120" fill="#486273" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20">Reference flow: request → authorize → present → materialize → work → export → evidence</text>
+
+  <g transform="translate(64 370)">
+    <circle cx="72" cy="72" r="61" fill="#FFFFFF" stroke="#155EEF" stroke-width="4"/>
+    <circle cx="72" cy="54" r="17" fill="#155EEF"/>
+    <path d="M37 105c10-29 60-29 70 0" fill="none" stroke="#155EEF" stroke-width="13" stroke-linecap="round"/>
+    <text x="13" y="162" fill="#071A2B" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="19" font-weight="680">Approved actor</text>
+  </g>
+
+  <g transform="translate(270 315)">
+    <rect width="290" height="270" rx="28" fill="#EDF3FF" stroke="#155EEF" stroke-width="4"/>
+    <rect x="32" y="65" width="226" height="132" rx="18" fill="#FFFFFF" stroke="#155EEF" stroke-width="3"/>
+    <circle cx="58" cy="91" r="7" fill="#155EEF"/>
+    <path d="M54 126h150m-150 31h105" stroke="#155EEF" stroke-width="8" stroke-linecap="round"/>
+    <text x="32" y="42" fill="#155EEF" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="2">USER PLANE</text>
+    <text x="32" y="232" fill="#071A2B" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="680">Coherent work</text>
+    <text x="32" y="260" fill="#071A2B" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="680">experience</text>
+  </g>
+
+  <g transform="translate(620 160)">
+    <rect width="390" height="230" rx="28" fill="#FFFFFF" stroke="#071A2B" stroke-width="4"/>
+    <path d="M0 28C0 13 13 0 28 0h334c15 0 28 13 28 28v45H0Z" fill="#071A2B"/>
+    <text x="32" y="47" fill="#FFFFFF" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="2">ADMIN · DURABLE AUTHORITY</text>
+    <path d="M34 101h112l35 35v61H34Z" fill="#EDF3FF" stroke="#155EEF" stroke-width="3"/>
+    <path d="M146 101v35h35" fill="none" stroke="#155EEF" stroke-width="3"/>
+    <path d="M60 151h72m-72 24h50" stroke="#155EEF" stroke-width="7" stroke-linecap="round"/>
+    <text x="207" y="135" fill="#071A2B" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="23" font-weight="680">Work Kit r12</text>
+    <text x="207" y="166" fill="#486273" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17">Identity + policy + context</text>
+    <text x="207" y="193" fill="#486273" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17">Decision and capability ceiling</text>
+  </g>
+
+  <g transform="translate(660 470)">
+    <rect width="430" height="300" rx="30" fill="#EAFBFA" stroke="#14B8C8" stroke-width="4"/>
+    <text x="34" y="46" fill="#0B7F8A" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="2">RESOURCE EXECUTION</text>
+    <path d="m83 105-32 33 32 33m107-66 32 33-32 33" fill="none" stroke="#14B8C8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="137" cy="138" r="16" fill="#52E3B6"/>
+    <text x="260" y="124" fill="#071A2B" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="680">Validate authority</text>
+    <text x="260" y="155" fill="#071A2B" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="21" font-weight="680">Materialize runtime</text>
+    <text x="34" y="225" fill="#486273" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="18">Only resolved data, tools, models, and</text>
+    <text x="34" y="252" fill="#486273" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="18">capabilities are exposed to the work.</text>
+  </g>
+
+  <g transform="translate(1190 455)">
+    <rect width="280" height="320" rx="30" fill="#FFFFFF" stroke="#071A2B" stroke-width="4"/>
+    <text x="34" y="45" fill="#071A2B" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="2">PROTECTED TARGET</text>
+    <ellipse cx="140" cy="117" rx="76" ry="29" fill="#071A2B"/>
+    <path d="M64 117v91c0 16 34 29 76 29s76-13 76-29v-91" fill="#071A2B"/>
+    <ellipse cx="140" cy="162" rx="76" ry="29" fill="none" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="3"/>
+    <text x="58" y="278" fill="#486273" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="18">Systems · data · endpoints</text>
+  </g>
+
+  <g transform="translate(1214 823)">
+    <rect width="250" height="70" rx="20" fill="#FFFFFF" stroke="#AFC2CE" stroke-width="3" stroke-dasharray="10 7"/>
+    <text x="38" y="43" fill="#486273" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="19" font-weight="650">Approved destination</text>
+  </g>
+
+  <path d="M210 447H250" stroke="#071A2B" stroke-width="5" marker-end="url(#navyArrow)"/>
+  <circle cx="225" cy="425" r="16" fill="#071A2B"/><text x="219" y="432" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">1</text>
+  <text x="212" y="485" fill="#486273" font-family="Inter, sans-serif" font-size="16">Request</text>
+
+  <path d="M480 315C532 239 566 233 602 233" fill="none" stroke="#071A2B" stroke-width="5" marker-end="url(#navyArrow)"/>
+  <circle cx="548" cy="238" r="16" fill="#071A2B"/><text x="542" y="245" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">2</text>
+  <text x="487" y="217" fill="#486273" font-family="Inter, sans-serif" font-size="16">Authorize</text>
+
+  <path d="M770 390V450" fill="none" stroke="#155EEF" stroke-width="6" marker-end="url(#blueArrow)"/>
+  <path d="m757 418 13 12 13-12" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <circle cx="720" cy="420" r="16" fill="#155EEF"/><text x="714" y="427" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">4</text>
+  <text x="610" y="448" fill="#155EEF" font-family="Inter, sans-serif" font-size="16" font-weight="650">Scoped authority</text>
+
+  <path d="M560 540H640" stroke="#14B8C8" stroke-width="6" marker-start="url(#cyanArrow)" marker-end="url(#cyanArrow)"/>
+  <circle cx="600" cy="511" r="16" fill="#14B8C8"/><text x="594" y="518" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">3</text>
+  <text x="566" y="581" fill="#0B7F8A" font-family="Inter, sans-serif" font-size="16" font-weight="650">Present / interact</text>
+
+  <path d="M1090 626H1170" stroke="#52E3B6" stroke-width="6" marker-end="url(#mintArrow)"/>
+  <circle cx="1131" cy="597" r="16" fill="#25866D"/><text x="1125" y="604" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">5</text>
+  <text x="1094" y="669" fill="#25866D" font-family="Inter, sans-serif" font-size="16" font-weight="650">Work</text>
+
+  <path d="M1064 747C1125 802 1153 852 1194 852" fill="none" stroke="#52E3B6" stroke-width="6"/>
+  <path d="M1174 830 1196 852 1174 874 1152 852Z" fill="#FFFFFF" stroke="#52E3B6" stroke-width="5"/>
+  <path d="M1196 852h0" stroke="#52E3B6" stroke-width="6" marker-end="url(#mintArrow)"/>
+  <circle cx="1120" cy="797" r="16" fill="#25866D"/><text x="1114" y="804" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">6</text>
+  <text x="1040" y="842" fill="#25866D" font-family="Inter, sans-serif" font-size="16" font-weight="650">Explicit export</text>
+
+  <path d="M866 470V410" stroke="#071A2B" stroke-width="4" stroke-dasharray="9 9" marker-end="url(#openArrow)"/>
+  <circle cx="908" cy="436" r="16" fill="#071A2B"/><text x="902" y="443" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="18" font-weight="700">7</text>
+  <text x="932" y="443" fill="#486273" font-family="Inter, sans-serif" font-size="16">Evidence and close</text>
+
+  <text x="72" y="900" fill="#486273" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="17">Work Kit is an Admin-owned product abstraction, not a fourth plane. UI visibility is not enforcement.</text>
+</svg>

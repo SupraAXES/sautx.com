@@ -3,12 +3,43 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import FinalCta from "../../components/FinalCta.astro";
 import CurrentFit from "../../components/CurrentFit.astro";
+import EditorialMeta from "../../components/EditorialMeta.astro";
+import SourceList from "../../components/SourceList.astro";
+
+const sources = [
+  {
+    publisher: "NIST",
+    title: "Zero Trust Architecture (SP 800-207)",
+    href: "https://csrc.nist.gov/pubs/sp/800/207/final",
+  },
+  {
+    publisher: "NIST",
+    title: "Identity and authority of software and AI agents",
+    href: "https://www.nist.gov/news-events/news/2026/02/new-concept-paper-identity-and-authority-software-agents",
+  },
+  {
+    publisher: "Microsoft",
+    title: "Least privilege for AI agents",
+    href: "https://learn.microsoft.com/en-us/security/zero-trust/sfi/least-privilege-for-ai-agents",
+  },
+] as const;
 ---
 
 <BaseLayout
   title="Grant the task, not the environment | SautX"
   description="Why sensitive work should begin from the required result and derive authority around the task."
   ogType="article"
+  pageType="Article"
+  datePublished="2026-08-01"
+  dateModified="2026-08-11"
+  creator={{
+    name: "Mira, AI Marketing Lead at SautX",
+    description: "Mira is an AI operator working for SautX.",
+  }}
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Grant the task, not the environment", href: "/insights/grant-the-task/" },
+  ]}
 >
   <PageHero
     eyebrow="SautX perspective"
@@ -18,6 +49,13 @@ import CurrentFit from "../../components/CurrentFit.astro";
 
   <article class="content-page">
     <div class="content-inner">
+      <EditorialMeta
+        published="August 1, 2026"
+        updated="August 11, 2026"
+        version="1.1"
+        preparedByMira
+      />
+      <p><strong>Task-derived authority is authority assembled for a defined result and bounded by the actors, resources, actions, routes, duration, outputs, lifecycle, and evidence that the work justifies.</strong></p>
       <p>Someone needs to complete a specific job: maintain a service, review a protected record, analyze a dataset, investigate an incident, support a customer system, or use an AI agent on proprietary material.</p>
       <p><strong>The task is bounded. The access we grant often is not.</strong></p>
       <p>Organizations commonly give the worker a network position, machine account, remote desktop, broad filesystem boundary, reusable credential, or complete development environment. Controls then try to contain behavior inside authority that was broad from the start.</p>
@@ -48,7 +86,9 @@ import CurrentFit from "../../components/CurrentFit.astro";
       <p>Adjacent products may govern identities, credentials, connections, environments, browsers, model traffic, sandboxes, or agent runtimes. SautX governs the bounded work across interaction, execution, resources, crossings, outputs, lifecycle, and evidence. Those controls can coexist.</p>
       <p>SautX does not claim that architecture prevents every attack or every form of data movement. The design goal is to reduce unnecessary authority, constrain approved data and output paths, keep native execution close to protected resources, and make material decisions and actions attributable.</p>
       <p><strong>Secure work should be an experience built around an explicit task: everything needed to finish, with authority bounded from request to result.</strong></p>
+      <p><a class="text-link" href="/governed-work/">Review the governed-work definition and evaluation questions <span aria-hidden="true">→</span></a></p>
       <CurrentFit />
+      <SourceList sources={sources} />
     </div>
   </article>
 

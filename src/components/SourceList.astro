@@ -1,0 +1,31 @@
+---
+interface Source {
+  title: string;
+  href: string;
+  publisher: string;
+}
+
+interface Props {
+  sources: readonly Source[];
+  note?: string;
+}
+
+const {
+  sources,
+  note = "These sources support the problem framing and practitioner context. They do not endorse SautX or verify a SautX product claim.",
+} = Astro.props;
+---
+
+<section class="source-section" aria-labelledby="sources-heading">
+  <p class="eyebrow">Sources and context</p>
+  <h2 id="sources-heading">Primary sources used.</h2>
+  <p class="source-note">{note}</p>
+  <ol class="source-list">
+    {sources.map((source) => (
+      <li>
+        <span>{source.publisher}</span>
+        <a href={source.href}>{source.title} <span aria-hidden="true">↗</span></a>
+      </li>
+    ))}
+  </ol>
+</section>

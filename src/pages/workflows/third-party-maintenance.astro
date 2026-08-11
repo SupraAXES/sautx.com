@@ -1,0 +1,105 @@
+---
+import AnswerBlock from "../../components/AnswerBlock.astro";
+import CurrentFit from "../../components/CurrentFit.astro";
+import FinalCta from "../../components/FinalCta.astro";
+import Headline from "../../components/Headline.astro";
+import PageHero from "../../components/PageHero.astro";
+import SourceList from "../../components/SourceList.astro";
+import WorkflowFacts from "../../components/WorkflowFacts.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const workflowFacts = [
+  { term: "Required result", description: "Complete approved maintenance during a defined window and return the named system to the required state." },
+  { term: "Actors", description: "Approved third-party technician, customer approver, and responsible protected-system owner." },
+  { term: "Selected capability", description: "Named service application and target, approved interaction controls, explicit transfer paths, and bounded duration." },
+  { term: "Authority to avoid", description: "Standing VPN access, reusable general-purpose accounts, broad network reach, and open-ended file movement." },
+  { term: "Crossings", description: "Identity route, clipboard, upload, download, credential use, target changes, and session closeout." },
+  { term: "Evidence", description: "Request, approver, route, target, granted capabilities, material actions, crossings, session bounds, and outcome." },
+] as const;
+
+const sources = [
+  {
+    publisher: "CISA",
+    title: "Guide to Securing Remote Access Software",
+    href: "https://www.cisa.gov/resources-tools/resources/guide-securing-remote-access-software",
+  },
+  {
+    publisher: "NIST",
+    title: "Zero Trust Architecture (SP 800-207)",
+    href: "https://csrc.nist.gov/pubs/sp/800/207/final",
+  },
+  {
+    publisher: "NIST NCCoE",
+    title: "Implementing a Zero Trust Architecture (SP 1800-35)",
+    href: "https://csrc.nist.gov/pubs/sp/1800/35/final",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Third-party maintenance without standing access | SautX"
+  description="Define a third-party maintenance session around a named worker, approver, application, target, controls, transfer paths, duration, and outcome."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Workflow examples", href: "/workflows/" },
+    { name: "Third-party maintenance", href: "/workflows/third-party-maintenance/" },
+  ]}
+>
+  <PageHero
+    eyebrow="Third-party maintenance"
+    title={["Complete the maintenance.", "Close the session boundary."]}
+    lede="A third-party maintenance workflow begins with the required system state and defines the worker, approver, application, target, controls, crossings, duration, evidence, and closeout."
+    action="Review the workflow"
+    actionHref="#answer"
+    actionKind="anchor"
+  />
+
+  <AnswerBlock
+    id="answer"
+    title={["Give the technician the named protected-system session."]}
+    body="The workflow presents the approved service application and target for a defined maintenance window. It evaluates interaction controls, transfer paths, target changes, closeout, and evidence without making standing network access or reusable general-purpose credentials the default task boundary."
+    points={[
+      "Illustrative workflow pattern, not customer evidence or a product demonstration.",
+      "Primary SautX fit: Secure Workspace.",
+      "Identity, endpoint, network, target permission, and customer operating controls retain their own responsibilities.",
+    ]}
+    concept="third-party-maintenance-answer"
+  />
+
+  <section class="section section-white" aria-labelledby="facts-heading">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Workflow definition</p>
+        <Headline as="h2" id="facts-heading" clauses={["Define the session before the technician enters."]} />
+      </div>
+      <WorkflowFacts items={workflowFacts} />
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="questions-heading">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Evaluation questions</p>
+        <Headline as="h2" id="questions-heading" clauses={["Check the route, controls, and closeout."]} />
+      </div>
+      <div class="question-list">
+        <p><span>01</span>Was the worker approved for this task, application, target, and time window?</p>
+        <p><span>02</span>Which view, control, clipboard, upload, download, credential, and recording capabilities were available?</p>
+        <p><span>03</span>Which material actions and file movements crossed the session boundary?</p>
+        <p><span>04</span>Was the intended system state restored and the session explicitly closed?</p>
+      </div>
+      <CurrentFit detailed />
+    </div>
+  </section>
+
+  <section class="content-page">
+    <div class="content-inner">
+      <SourceList sources={sources} />
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Bring one maintenance task.", "Define the session it should require."]}
+    body="Share only non-sensitive context about the result, technician, approver, application, target, controls, crossings, duration, evidence, and standing access to avoid."
+  />
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import {
+  footerNavigation,
   legalNavigation,
 } from "../data/navigation";
 
@@ -15,11 +16,18 @@ const year = new Date().getFullYear();
 
     <div class="footer-meta">
       <p>© {year} SupraAXES Technologies, Inc. SautX is a brand of SupraAXES Technologies, Inc.</p>
-      <nav aria-label="Legal">
-        {legalNavigation.map((item) => (
-          <a href={item.href}>{item.label}</a>
-        ))}
-      </nav>
+      <div class="footer-links">
+        <nav aria-label="Explore">
+          {footerNavigation.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+        <nav aria-label="Legal">
+          {legalNavigation.map((item) => (
+            <a href={item.href}>{item.label}</a>
+          ))}
+        </nav>
+      </div>
     </div>
   </div>
 </footer>

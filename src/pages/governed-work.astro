@@ -1,0 +1,118 @@
+---
+import AnswerBlock from "../components/AnswerBlock.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Headline from "../components/Headline.astro";
+import PageHero from "../components/PageHero.astro";
+import SourceList from "../components/SourceList.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const sources = [
+  {
+    publisher: "NIST",
+    title: "Zero Trust Architecture (SP 800-207)",
+    href: "https://csrc.nist.gov/pubs/sp/800/207/final",
+  },
+  {
+    publisher: "NIST NCCoE",
+    title: "Implementing a Zero Trust Architecture (SP 1800-35)",
+    href: "https://csrc.nist.gov/pubs/sp/1800/35/final",
+  },
+  {
+    publisher: "Microsoft",
+    title: "Least privilege for AI agents",
+    href: "https://learn.microsoft.com/en-us/security/zero-trust/sfi/least-privilege-for-ai-agents",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="What is governed work? | SautX"
+  description="Governed work begins with a required result and bounds the actors, resources, actions, routes, outputs, lifecycle, and evidence around that task."
+  breadcrumbs={[
+    { name: "Home", href: "/" },
+    { name: "Governed work", href: "/governed-work/" },
+  ]}
+>
+  <PageHero
+    eyebrow="Governed work"
+    title={["Grant the task.", "Not the environment."]}
+    lede="Governed work is an operating model for completing a defined task while keeping authority, resources, crossings, outputs, lifecycle, and evidence bounded to that work."
+    action="Review the definition"
+    actionHref="#definition"
+    actionKind="anchor"
+  />
+
+  <AnswerBlock
+    id="definition"
+    label="Definition"
+    title={["Begin with the required result.", "Derive the boundary around it."]}
+    body="Instead of treating a network position, machine account, desktop, credential, model session, or sandbox as the complete unit of control, governed work defines the result first. It then resolves the actor, resources, actions, execution, routes, duration, outputs, and evidence that the task justifies."
+    points={[
+      "Sufficient capability for the approved result.",
+      "No unnecessary standing authority around the task.",
+      "Explicit and attributable material actions and crossings.",
+    ]}
+    concept="category-definition"
+  />
+
+  <section class="section section-white" aria-labelledby="unit-heading">
+    <div class="section-inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Unit of governance</p>
+          <Headline as="h2" id="unit-heading" clauses={["A task is larger than one permission."]} />
+        </div>
+        <div class="split-copy">
+          <p>A legitimate task can combine identity, credentials, applications, files, tools, models, compute, network routes, protected targets, review, and publication. Evaluating each permission separately can understate the authority created by the combination.</p>
+          <p>Governed work evaluates the complete route from request to result and closure. It does not assume that reachability, interface state, or runtime availability is authority.</p>
+        </div>
+      </div>
+      <ul class="governed-dimensions" aria-label="Dimensions of governed work">
+        <li>Actors</li><li>Purpose</li><li>Interaction</li><li>Execution</li><li>Resources</li><li>Routes</li><li>Crossings</li><li>Outputs</li><li>Lifecycle</li><li>Evidence</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-surface" aria-labelledby="questions-heading">
+    <div class="section-inner">
+      <div class="section-heading">
+        <p class="eyebrow">Evaluation</p>
+        <Headline as="h2" id="questions-heading" clauses={["Evaluate completion and the boundary together."]} />
+      </div>
+      <ol class="evaluation-questions">
+        <li><span>01</span><p>What exact result must be completed?</p></li>
+        <li><span>02</span><p>Which actors, systems, data, models, tools, and actions are required?</p></li>
+        <li><span>03</span><p>Which standing authority and data movement should the task avoid?</p></li>
+        <li><span>04</span><p>Which material decisions, actions, transfers, and outputs must remain attributable?</p></li>
+      </ol>
+      <a class="text-link section-link" href="/resources/governed-work-assessment/">Use the governed-work assessment worksheet <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section section-dark" aria-labelledby="products-heading">
+    <div class="section-inner">
+      <div class="split">
+        <div>
+          <p class="eyebrow">SautX products</p>
+          <Headline as="h2" id="products-heading" clauses={["Choose the workspace after defining the work."]} />
+        </div>
+        <div class="split-copy">
+          <p>Secure Workspace governs a session inside an existing protected application, server, desktop, or web resource.</p>
+          <p>Agentic Workspace assembles selected data, models, tools, compute, applications, sandboxes, or endpoints for one request. Use both only when the workflow crosses into a separately governed protected-system session.</p>
+          <a class="text-link" href="/products/">Compare the two workspaces <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-page">
+    <div class="content-inner">
+      <SourceList sources={sources} />
+    </div>
+  </section>
+
+  <FinalCta
+    title={["Apply the definition to one real task."]}
+    body="Use a non-sensitive workflow to identify the required result, effective authority, explicit crossings, lifecycle, and evidence before selecting a product."
+  />
+</BaseLayout>
