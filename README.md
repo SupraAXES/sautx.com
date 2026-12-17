@@ -7,6 +7,9 @@ SautX is governed work infrastructure for people and approved AI agents in
 sensitive environments. The website describes the product architecture,
 capability boundaries, and illustrative workflow patterns.
 
+Periscopic Access Fabric (PAF) is the shared architecture of Secure Workspace
+and Agentic Workspace. A particular installation is a PAF deployment.
+
 Capabilities vary by product, protocol, runtime, integration, Site, deployment,
 and release. Contact SautX to confirm current fit.
 

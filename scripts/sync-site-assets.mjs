@@ -23,7 +23,6 @@ const assets = [
   ["brand/identity/master/lockup-workspace-reverse.svg", "lockup-workspace-reverse.svg"],
   ["brand/identity/master/lockup-secure-workspace-reverse.svg", "lockup-secure-workspace-reverse.svg"],
   ["brand/identity/master/lockup-agentic-workspace-reverse.svg", "lockup-agentic-workspace-reverse.svg"],
-  ["brand/identity/master/lockup-fabric-reverse.svg", "lockup-fabric-reverse.svg"],
   ["brand/identity/master/app-icon.svg", "app-icon.svg"],
   ["brand/identity/raster/favicon.ico", "favicon.ico"],
   ["brand/identity/raster/apple-touch-icon-180.png", "apple-touch-icon.png"],

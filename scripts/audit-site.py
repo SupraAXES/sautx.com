@@ -12,6 +12,8 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 FORBIDDEN_PUBLIC_TERMS = {
+    "periscopic access framework": "Use Periscopic Access Fabric (PAF)",
+    "sautx fabric": "Use PAF deployment for a specific installed topology",
     "china": "English launch must remain US-focused",
     "chinese": "English launch must remain US-focused",
     "user plane": "Use the official public term User Portal",
@@ -84,7 +86,7 @@ REQUIRED_ROUTE_TERMS = {
         "capabilities vary by product, protocol, runtime, integration, site, deployment, and release": "Homepage must carry the quiet availability boundary",
     },
     "/technology/": {
-        "periscopic access framework": "Technology must identify PAF as the core architecture",
+        "periscopic access fabric (paf)": "Technology must identify PAF as the core architecture",
         "three clear responsibilities": "Technology Overview must orient around the PAF responsibility model",
         "site": "Technology Overview must define Site",
         "user portal": "Technology must explain the worker-facing boundary",
@@ -98,7 +100,8 @@ REQUIRED_ROUTE_TERMS = {
     "/technology/architecture/": {
         "six core patterns": "Architecture must contain the six core patterns",
         "request lifecycle": "Architecture must contain the request lifecycle",
-        "sautx fabric": "Architecture must contain Fabric topology",
+        "periscopic access fabric (paf)": "Architecture must expand the canonical PAF name",
+        "paf deployment topology": "Architecture must identify the deployed PAF topology",
         "interface or image eligibility is not authority": "Architecture must contain boundary rules",
         "data and state responsibility": "Architecture must explain data responsibility",
         "effective capability = image ceiling": "Architecture must explain capability intersection",

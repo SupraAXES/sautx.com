@@ -10,12 +10,12 @@ import EditorialMeta from "../../components/EditorialMeta.astro";
 ---
 
 <BaseLayout
-  title="SautX architecture | Periscopic Access Framework"
-  description="Review the SautX PAF responsibility model, request path, core patterns, lifecycle, Fabric topology, boundaries, data ownership, and deployment."
+  title="SautX architecture | Periscopic Access Fabric"
+  description="Review the Periscopic Access Fabric (PAF) responsibility model, request path, core patterns, lifecycle, topology, boundaries, and deployment."
   ogType="article"
   pageType="TechArticle"
   datePublished="2026-08-01"
-  dateModified="2026-08-11"
+  dateModified="2026-12-17"
   breadcrumbs={[
     { name: "Home", href: "/" },
     { name: "Technology", href: "/technology/" },
@@ -25,7 +25,7 @@ import EditorialMeta from "../../components/EditorialMeta.astro";
   <PageHero
     eyebrow="Technology architecture"
     title={["Derive authority centrally.", "Validate it where work runs."]}
-    lede="The Periscopic Access Framework defines how durable governance, worker-facing interaction, and execution near protected resources cooperate without treating interface state or connectivity as authority."
+    lede="The Periscopic Access Fabric (PAF) defines how durable governance, worker-facing interaction, and execution near protected resources cooperate without treating interface state or connectivity as authority."
     action="Review the responsibilities"
     actionHref="#roles"
     actionKind="anchor"
@@ -35,7 +35,7 @@ import EditorialMeta from "../../components/EditorialMeta.astro";
     <div class="section-inner">
       <EditorialMeta
         published="August 1, 2026"
-        updated="August 11, 2026"
+        updated="December 17, 2026"
         version="1.1"
         review="Architecture note published and maintained by SautX. Exact implementation behavior remains deployment- and release-specific."
       />
@@ -92,8 +92,8 @@ import EditorialMeta from "../../components/EditorialMeta.astro";
   <section class="section section-dark" aria-labelledby="fabric-heading" data-content-concept="topology">
     <div class="section-inner">
       <div class="split">
-        <div><p class="eyebrow">SautX Fabric topology</p><Headline as="h2" id="fabric-heading" clauses={["Apply one model across selected Sites."]} /></div>
-        <p class="split-copy">A SautX Fabric is a deployed PAF topology with one or more User Portals and Resource Edges connected through configured routes. Distribution does not itself grant permission; every request still depends on selected authority and local validation.</p>
+        <div><p class="eyebrow">PAF deployment topology</p><Headline as="h2" id="fabric-heading" clauses={["Apply one model across selected Sites."]} /></div>
+        <p class="split-copy">A PAF deployment can contain one or more User Portals and Resource Edges connected through configured routes. The fabric is not a flat trusted network or a connectivity layer. Distribution does not itself grant permission; every request still depends on selected authority and local validation.</p>
       </div>
       <FabricTopology />
     </div>
