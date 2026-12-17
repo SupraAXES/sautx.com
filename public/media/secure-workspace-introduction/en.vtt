@@ -1,0 +1,223 @@
+WEBVTT
+
+00:02.250 --> 00:05.850
+You’re reviewing inventory
+at a distributor’s warehouse.
+
+00:06.150 --> 00:11.100
+The buyer asks, “Our stores need
+three hundred more units for a promotion.
+
+00:11.310 --> 00:13.870
+Can you ship all eight hundred by Friday?”
+
+00:14.250 --> 00:16.430
+You need live ERP data,
+
+00:16.530 --> 00:18.730
+but you’re outside the corporate network.
+
+00:18.860 --> 00:21.760
+Your laptop doesn’t have
+the desktop client.
+
+00:21.850 --> 00:24.410
+With Secure Workspace, you sign in
+
+00:24.470 --> 00:27.100
+and launch the application
+through your browser.
+
+00:27.330 --> 00:31.860
+Secure Workspace is powered by
+Periscopic Access Fabric.
+
+00:32.060 --> 00:34.840
+It separates interaction from execution.
+
+00:35.320 --> 00:36.509
+With Resource Projection,
+
+00:36.685 --> 00:39.833
+you access web applications,
+desktop applications,
+
+00:40.106 --> 00:42.708
+and even terminals
+through the same familiar workspace.
+
+00:43.070 --> 00:46.384
+Your browser shows
+the ERP screen in real time.
+
+00:46.709 --> 00:49.202
+The server’s internal address
+and credentials
+
+00:49.316 --> 00:51.437
+stay protected at the Resource Edge.
+
+00:51.809 --> 00:52.927
+You can type and click,
+
+00:53.146 --> 00:55.276
+while company policy blocks downloads.
+
+00:55.630 --> 00:59.920
+You enter eight hundred units
+and select “Check availability.”
+
+01:00.410 --> 01:03.060
+How does that click
+reach the application?
+
+01:03.270 --> 01:06.160
+A periscope lets you see over a wall.
+
+01:06.290 --> 01:09.470
+Periscopic Access
+takes that idea further.
+
+01:09.600 --> 01:12.980
+Think of the User Portal
+and the Resource Edge
+
+01:13.060 --> 01:15.790
+as the two ends
+of a digital periscope.
+
+01:16.090 --> 01:19.390
+It also carries your actions
+back to the application.
+
+01:20.320 --> 01:23.820
+On the interaction plane,
+the User Portal checks
+
+01:23.890 --> 01:27.500
+that mouse input is allowed
+and forwards your click.
+
+01:27.880 --> 01:29.170
+On the execution plane,
+
+01:29.400 --> 01:31.930
+the ERP client checks availability.
+
+01:32.350 --> 01:34.210
+The query stays in the data center.
+
+01:34.620 --> 01:37.510
+The Resource Edge sends the updated view
+
+01:37.580 --> 01:39.370
+back through the portal to your browser.
+
+01:40.150 --> 01:41.560
+Your answer?
+
+01:41.710 --> 01:45.190
+“Yes, all eight hundred units
+by Friday.”
+
+01:45.790 --> 01:48.140
+Remember, your laptop didn’t have
+
+01:48.180 --> 01:49.870
+the ERP client installed.
+
+01:50.350 --> 01:51.330
+So where did it run?
+
+01:51.740 --> 01:53.024
+With Instant Application,
+
+01:53.244 --> 01:56.529
+the Resource Edge starts
+a fresh, isolated instance
+
+01:56.577 --> 01:58.924
+from an approved image,
+just for your session.
+
+01:59.600 --> 02:03.560
+When the session ends,
+the Resource Edge discards the instance.
+
+02:04.070 --> 02:05.940
+Changes confined to it disappear,
+
+02:06.230 --> 02:09.940
+making it harder for malware
+to persist across sessions.
+
+02:10.480 --> 02:12.790
+Together, these three technologies
+
+02:12.846 --> 02:16.651
+transform how enterprises deliver,
+secure, and manage access.
+
+02:17.440 --> 02:19.940
+For employees, the experience is simple.
+
+02:20.310 --> 02:23.490
+The same familiar workspace
+on any approved device.
+
+02:23.870 --> 02:25.350
+No local installation.
+
+02:25.660 --> 02:27.240
+No private network setup.
+
+02:28.243 --> 02:30.625
+For security teams, the boundary is clear.
+
+02:31.176 --> 02:33.048
+Devices reach the User Portal,
+
+02:33.464 --> 02:35.938
+with no direct route
+into the private network.
+
+02:36.454 --> 02:38.129
+Teams control user actions
+
+02:38.177 --> 02:39.785
+and audit each session.
+
+02:40.900 --> 02:43.722
+For IT, application delivery
+is centralized.
+
+02:44.092 --> 02:45.926
+Provision applications on demand,
+
+02:46.297 --> 02:48.917
+and update the approved image
+for new sessions
+
+02:48.946 --> 02:50.553
+without patching every laptop.
+
+02:51.180 --> 02:55.780
+IT can deploy and scale
+the two planes independently.
+
+02:56.250 --> 02:59.090
+Bring interaction closer to users.
+
+02:59.360 --> 03:02.300
+Keep execution closer to resources.
+
+03:03.350 --> 03:06.010
+What did your laptop need
+at that meeting?
+
+03:06.640 --> 03:08.950
+A connection to the workspace.
+
+03:09.810 --> 03:14.066
+Secure Workspace.
+Powered by Periscopic Access Fabric.
