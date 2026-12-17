@@ -190,6 +190,7 @@ REQUIRED_CONTENT_CONCEPTS = {
     },
     "/products/": {"selector", "comparison", "current-fit"},
     "/secure-workspace/": {
+        "product-introduction",
         "fit",
         "experience",
         "product-boundary",
@@ -605,6 +606,9 @@ def main():
         for required_file in sorted(PUBLIC_REQUIRED_FILES):
             if not (DIST / required_file).exists():
                 errors.append(f"Public build is missing {required_file}")
+        headers_file = DIST / "_headers"
+        if headers_file.exists() and "frame-src https://www.youtube-nocookie.com;" not in headers_file.read_text(encoding="utf-8"):
+            errors.append("Public response policy must permit only the approved privacy-enhanced video frame origin")
     for route in sorted(REQUIRED_ROUTES - routes):
         errors.append(f"Missing required launch route {route}")
     for route in sorted(routes - REQUIRED_ROUTES):
@@ -620,6 +624,20 @@ def main():
         parser.feed(page_text)
         visible_text = " ".join(" ".join(parser.text_content).lower().split())
         route = "/" + str(page.relative_to(DIST)).replace("index.html", "")
+
+        if re.search(r"<iframe\b", page_text, re.I):
+            errors.append(f"{route}: third-party video must not load an iframe before the visitor selects playback")
+        for asset in parser.assets:
+            if urlparse(asset).netloc.lower() in {"www.youtube.com", "www.youtube-nocookie.com", "i.ytimg.com", "youtu.be"}:
+                errors.append(f"{route}: video assets must not request YouTube before visitor interaction")
+        if route == "/secure-workspace/":
+            for required in ("id=\"introduction\"", "data-embed-url=\"https://www.youtube-nocookie.com/embed/", "read the video transcript", "illustrative workflow, not a recording of a live product demonstration", "instant application describes on-demand provisioning"):
+                if required not in page_text.lower():
+                    errors.append(f"{route}: video introduction missing {required!r}")
+        if route in {"/", "/products/", "/technology/"} and "/secure-workspace/#introduction" not in parser.links:
+            errors.append(f"{route}: missing link to Secure Workspace introduction")
+        if route == "/privacy/" and "the player is not loaded when you simply visit the sautx page" not in visible_text:
+            errors.append(f"{route}: optional third-party playback disclosure missing")
 
         if parser.html_lang != "en":
             errors.append(f"{route}: expected html lang=en")
@@ -764,7 +782,9 @@ def main():
                     f"found {[link['href'] for link in current_links]}"
                 )
         for term, reason in FORBIDDEN_PUBLIC_TERMS.items():
-            if term in visible_text:
+            # "Any approved device" is not the unqualified "any app" claim.
+            found = re.search(r"\bany app(?:lication)?s?\b", visible_text) if term == "any app" else term in visible_text
+            if found:
                 errors.append(f"{route}: forbidden public term {term!r}; {reason}")
         for term, reason in REQUIRED_ROUTE_TERMS.get(route, {}).items():
             if term not in visible_text:

@@ -8,9 +8,10 @@ interface Props {
   lede: string;
   action: string;
   actionHref: string;
+  secondaryAction?: { label: string; href: string };
 }
 
-const { lockup, lockupAlt, title, lede, action, actionHref } = Astro.props;
+const { lockup, lockupAlt, title, lede, action, actionHref, secondaryAction } = Astro.props;
 ---
 
 <section class="product-hero">
@@ -19,9 +20,17 @@ const { lockup, lockupAlt, title, lede, action, actionHref } = Astro.props;
       <img class="product-hero-lockup" src={lockup} alt={lockupAlt} />
       <Headline as="h1" clauses={title} />
       <p class="page-lede">{lede}</p>
-      <a class="button button-primary" href={actionHref}>
-        {action}<span aria-hidden="true">↓</span>
-      </a>
+      <div class="product-hero-actions">
+        <a class="button button-primary" href={actionHref}>
+          {action}<span aria-hidden="true">↓</span>
+        </a>
+        {secondaryAction && <a class="text-link" href={secondaryAction.href}>{secondaryAction.label} <span aria-hidden="true">↓</span></a>}
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .product-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.25rem; }
+  .product-hero-actions .text-link { color: var(--mint); min-height: 44px; }
+</style>

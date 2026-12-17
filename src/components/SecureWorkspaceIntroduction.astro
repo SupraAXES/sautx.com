@@ -1,0 +1,184 @@
+---
+import Headline from "./Headline.astro";
+import poster from "../assets/secure-workspace-intro-poster.jpg";
+import { siteUrl } from "../data/site";
+
+const videoId = "qIkuV6_T6i0";
+const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
+const embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}`;
+const metadata = {
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  name: "SautX Secure Workspace | Product Introduction",
+  description: "An illustrated ERP inventory request explains Resource Projection, Periscopic Access, and Instant Application in a configured Secure Workspace workflow.",
+  thumbnailUrl: new URL(poster.src, siteUrl).href,
+  uploadDate: "2026-12-17",
+  duration: "PT3M18S",
+  embedUrl,
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(metadata)}></script>
+<section id="introduction" class="section section-white introduction-section" aria-labelledby="introduction-heading" data-content-concept="product-introduction">
+  <div class="section-inner introduction-inner">
+    <div class="introduction-header">
+      <p class="eyebrow">Product introduction · 3:18</p>
+      <Headline as="h2" id="introduction-heading" clauses={["Discover Secure Workspace."]} />
+      <p>Follow an illustrated ERP inventory request to see Resource Projection, Periscopic Access, and Instant Application in the context of the Periscopic Access Fabric (PAF).</p>
+      <p class="introduction-scope">Illustrative workflow, not a recording of a live product demonstration or a customer deployment. Capabilities depend on configuration, protocol, integration, Site, deployment, and release. Instant Application describes on-demand provisioning, not guaranteed immediate startup.</p>
+    </div>
+
+    <div class="introduction-player">
+      <a class="introduction-poster" href={watchUrl} data-embed-url={`${embedUrl}?autoplay=1&rel=0&cc_load_policy=1`} aria-label="Play the Secure Workspace introduction on YouTube">
+        <img src={poster.src} width={poster.width} height={poster.height} alt="" loading="lazy" decoding="async" />
+        <span class="introduction-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l12-7z" /></svg></span>
+        <span class="introduction-time" aria-hidden="true">3:18</span>
+      </a>
+    </div>
+    <div class="introduction-links">
+      <p>Playback loads YouTube’s privacy-enhanced player only when selected.</p>
+      <a class="text-link" href={watchUrl}>Watch on YouTube <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <details class="introduction-transcript">
+      <summary>Read the video transcript</summary>
+      <div>
+        <p>You’re reviewing inventory at a distributor’s warehouse. The buyer asks, “Our stores need three hundred more units for a promotion. Can you ship all eight hundred by Friday?”</p>
+        <p>You need live ERP data, but you’re outside the corporate network. Your laptop doesn’t have the desktop client.</p>
+        <p>With Secure Workspace, you sign in and launch the application through your browser. Secure Workspace is powered by Periscopic Access Fabric. It separates interaction from execution.</p>
+        <p>With Resource Projection, you access web applications, desktop applications, and even terminals through the same familiar workspace. Your browser shows the ERP screen in real time. The server’s internal address and credentials stay protected at the Resource Edge. You can type and click, while company policy blocks downloads.</p>
+        <p>You enter eight hundred units and select “Check availability.” How does that click reach the application?</p>
+        <p>A periscope lets you see over a wall. Periscopic Access takes that idea further. Think of the User Portal and the Resource Edge as the two ends of a digital periscope. It also carries your actions back to the application. On the interaction plane, the User Portal checks that mouse input is allowed and forwards your click. On the execution plane, the ERP client checks availability. The query stays in the data center. The Resource Edge sends the updated view back through the portal to your browser.</p>
+        <p>Your answer? “Yes, all eight hundred units by Friday.”</p>
+        <p>Remember, your laptop didn’t have the ERP client installed. So where did it run? With Instant Application, the Resource Edge starts a fresh, isolated instance from an approved image, just for your session. When the session ends, the Resource Edge discards the instance. Changes confined to it disappear, making it harder for malware to persist across sessions.</p>
+        <p>Together, these three technologies transform how enterprises deliver, secure, and manage access.</p>
+        <p>For employees, the experience is simple. The same familiar workspace on any approved device. No local installation. No private network setup.</p>
+        <p>For security teams, the boundary is clear. Devices reach the User Portal, with no direct route into the private network. Teams control user actions and audit each session.</p>
+        <p>For IT, application delivery is centralized. Provision applications on demand, and update the approved image for new sessions without patching every laptop. IT can deploy and scale the two planes independently. Bring interaction closer to users. Keep execution closer to resources.</p>
+        <p>What did your laptop need at that meeting? A connection to the workspace. Secure Workspace. Powered by Periscopic Access Fabric.</p>
+      </div>
+    </details>
+    <p class="qualification">Application availability, session controls, credential handling, runtime lifecycle, and deployment options depend on the approved configuration. Admin remains the durable authority; the User Portal presents approved interaction and the Resource Edge validates scoped authority where the work runs. Endpoint security and local capture paths remain deployment responsibilities.</p>
+  </div>
+</section>
+
+<script>
+  for (const poster of document.querySelectorAll<HTMLAnchorElement>(".introduction-poster[data-embed-url]")) {
+    poster.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      const url = poster.dataset.embedUrl;
+      if (!url) return;
+      event.preventDefault();
+      const player = document.createElement("iframe");
+      player.src = url;
+      player.title = "Secure Workspace product introduction";
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      poster.replaceWith(player);
+      player.focus();
+    });
+  }
+</script>
+
+<style>
+  .introduction-section {
+    padding-block: clamp(2.75rem, 5vw, 4.5rem);
+  }
+  .introduction-inner {
+    max-width: min(var(--max), 960px);
+  }
+  .introduction-header {
+    margin-bottom: 1.3rem;
+  }
+  .introduction-header h2 {
+    margin: 0.35rem 0 0.6rem;
+  }
+  .introduction-header p:not(.eyebrow) {
+    max-width: 80ch;
+    margin: 0.5rem 0;
+  }
+  .introduction-scope {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .introduction-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: var(--navy);
+    border-radius: 0.65rem;
+    overflow: hidden;
+  }
+  .introduction-poster {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: white;
+  }
+  .introduction-poster:focus-visible {
+    outline-offset: -5px;
+  }
+  .introduction-poster img,
+  .introduction-player :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+  .introduction-play {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: clamp(3rem, 8vw, 4.5rem);
+    aspect-ratio: 1;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background: rgba(7, 26, 43, 0.9);
+    transition: transform 160ms ease, background-color 160ms ease;
+  }
+  .introduction-poster:hover .introduction-play,
+  .introduction-poster:focus-visible .introduction-play {
+    background: var(--blue);
+    transform: scale(1.07);
+  }
+  .introduction-time {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.2rem;
+    background: var(--navy);
+    font-size: 0.83rem;
+  }
+  .introduction-links {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.25rem;
+    justify-content: space-between;
+    margin: 0.8rem 0 1.6rem;
+    font-size: 0.92rem;
+  }
+  .introduction-links p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .introduction-transcript {
+    border-block: 1px solid var(--line);
+    margin-bottom: 1rem;
+    padding: 0.8rem 0;
+  }
+  .introduction-transcript summary {
+    cursor: pointer;
+    font-weight: 650;
+  }
+  .introduction-transcript p {
+    max-width: 74ch;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .introduction-play { transition: none; }
+  }
+</style>

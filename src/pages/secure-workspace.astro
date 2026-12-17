@@ -6,6 +6,7 @@ import FinalCta from "../components/FinalCta.astro";
 import Headline from "../components/Headline.astro";
 import ProductHero from "../components/ProductHero.astro";
 import ProductVisual from "../components/ProductVisual.astro";
+import SecureWorkspaceIntroduction from "../components/SecureWorkspaceIntroduction.astro";
 import WorkflowFacts from "../components/WorkflowFacts.astro";
 
 const maintenanceFacts = [
@@ -52,6 +53,7 @@ const maintenanceFacts = [
     lede="For supported workflows, give a person the approved application, server, desktop, or web resource required for the task—ready through the workspace without worker-managed local installation or runtime configuration. Keep native execution and enforcement close to the protected target."
     action="See where Secure Workspace fits"
     actionHref="#fit"
+    secondaryAction={{ label: "Watch the introduction · 3:18", href: "#introduction" }}
   />
 
   <AnswerBlock
@@ -64,6 +66,8 @@ const maintenanceFacts = [
       "Implementation-dependent: protocol support, controls, recording, transfer, endpoint requirements, and deployment.",
     ]}
   />
+
+  <SecureWorkspaceIntroduction />
 
   <section id="fit" class="section section-white" aria-labelledby="fit-heading" data-content-concept="fit">
     <div class="section-inner">
